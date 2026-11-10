@@ -957,7 +957,7 @@
         </button>
       </div>
 
-      <p class="version-line">Playa Vista Coyote Watch · v1.15 · test build</p>
+      <p class="version-line">Playa Vista Coyote Watch · v1.16 · test build</p>
     </div>
 
     <div class="sheet-backdrop" id="sheetBackdrop"></div>
@@ -1209,6 +1209,21 @@
         if (extra) for (var k in extra) h[k] = extra[k];
         return h;
       }
+
+      /* ---------- Visit counter (fire-and-forget) ---------- */
+      var pageviewSent = false;
+      window.addEventListener("load", function () {
+        if (pageviewSent) return;
+        pageviewSent = true;
+        try {
+          var pv = fetch(SB_URL + "/rest/v1/pageviews", {
+            method: "POST",
+            headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
+            body: JSON.stringify({ referrer: document.referrer ? document.referrer : null })
+          });
+          if (pv && pv.catch) pv.catch(function () {});
+        } catch (e) {}
+      });
 
       var BEHAVIORS = {
         "passing":    { label: "Passing through",      severity: "green" },
