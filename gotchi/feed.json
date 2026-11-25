@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-11-25T01:34:36Z",
+  "generated_at": "2026-11-25T01:41:55Z",
   "ship": "Carnival Liberty",
   "sail_date": "2026-11-29",
   "end_date": "2026-12-13",
@@ -22,7 +22,7 @@
         "label": "Drizzle",
         "high_f": 72,
         "low_f": 57,
-        "rain_pct": 41,
+        "rain_pct": 25,
         "wind_mph": 10,
         "feels_f": 70,
         "waves_ft": null
@@ -188,14 +188,14 @@
       "tz_offset": -6,
       "wx": {
         "kind": "forecast",
-        "code": 95,
-        "label": "Thunderstorm",
-        "high_f": 79,
-        "low_f": 75,
-        "rain_pct": 71,
-        "wind_mph": 16,
-        "feels_f": 86,
-        "waves_ft": 1.7
+        "code": 82,
+        "label": "Heavy showers",
+        "high_f": 80,
+        "low_f": 69,
+        "rain_pct": 33,
+        "wind_mph": 34,
+        "feels_f": 82,
+        "waves_ft": 4.3
       },
       "hourly": null,
       "live_from": null
@@ -213,14 +213,14 @@
       "tz_offset": -5,
       "wx": {
         "kind": "forecast",
-        "code": 2,
-        "label": "Partly cloudy",
-        "high_f": 84,
-        "low_f": 82,
-        "rain_pct": 20,
-        "wind_mph": 13,
-        "feels_f": 93,
-        "waves_ft": 2.7
+        "code": 53,
+        "label": "Drizzle",
+        "high_f": 85,
+        "low_f": 76,
+        "rain_pct": 12,
+        "wind_mph": 8,
+        "feels_f": 92,
+        "waves_ft": 0.7
       },
       "hourly": null,
       "live_from": null
@@ -240,157 +240,157 @@
         "kind": "forecast",
         "code": 3,
         "label": "Cloudy",
-        "high_f": 88,
-        "low_f": 76,
-        "rain_pct": 20,
-        "wind_mph": 9,
-        "feels_f": 97,
+        "high_f": 86,
+        "low_f": 74,
+        "rain_pct": 13,
+        "wind_mph": 10,
+        "feels_f": 94,
         "waves_ft": null
       },
       "hourly": [
         {
           "h": 0,
-          "t_f": 77,
-          "code": 3,
-          "rain_pct": 8
+          "t_f": 74,
+          "code": 2,
+          "rain_pct": 6
         },
         {
           "h": 1,
-          "t_f": 77,
-          "code": 3,
-          "rain_pct": 4
-        },
-        {
-          "h": 2,
-          "t_f": 77,
-          "code": 3,
+          "t_f": 74,
+          "code": 1,
           "rain_pct": 3
         },
         {
+          "h": 2,
+          "t_f": 74,
+          "code": 2,
+          "rain_pct": 2
+        },
+        {
           "h": 3,
-          "t_f": 76,
+          "t_f": 74,
           "code": 3,
           "rain_pct": 3
         },
         {
           "h": 4,
-          "t_f": 76,
+          "t_f": 75,
           "code": 3,
           "rain_pct": 3
         },
         {
           "h": 5,
-          "t_f": 77,
+          "t_f": 75,
           "code": 3,
-          "rain_pct": 4
+          "rain_pct": 2
         },
         {
           "h": 6,
-          "t_f": 77,
+          "t_f": 74,
           "code": 3,
-          "rain_pct": 5
+          "rain_pct": 1
         },
         {
           "h": 7,
-          "t_f": 78,
+          "t_f": 75,
           "code": 3,
-          "rain_pct": 6
+          "rain_pct": 0
         },
         {
           "h": 8,
-          "t_f": 79,
+          "t_f": 78,
           "code": 3,
-          "rain_pct": 6
+          "rain_pct": 0
         },
         {
           "h": 9,
           "t_f": 81,
           "code": 3,
-          "rain_pct": 6
+          "rain_pct": 0
         },
         {
           "h": 10,
-          "t_f": 83,
-          "code": 2,
-          "rain_pct": 6
+          "t_f": 84,
+          "code": 3,
+          "rain_pct": 0
         },
         {
           "h": 11,
           "t_f": 85,
-          "code": 2,
-          "rain_pct": 6
+          "code": 3,
+          "rain_pct": 0
         },
         {
           "h": 12,
-          "t_f": 87,
+          "t_f": 86,
           "code": 2,
-          "rain_pct": 7
+          "rain_pct": 0
         },
         {
           "h": 13,
-          "t_f": 88,
+          "t_f": 86,
           "code": 2,
-          "rain_pct": 8
+          "rain_pct": 3
         },
         {
           "h": 14,
-          "t_f": 87,
-          "code": 2,
-          "rain_pct": 10
-        },
-        {
-          "h": 15,
-          "t_f": 86,
-          "code": 2,
-          "rain_pct": 13
-        },
-        {
-          "h": 16,
           "t_f": 85,
           "code": 2,
           "rain_pct": 15
         },
         {
-          "h": 17,
-          "t_f": 83,
+          "h": 15,
+          "t_f": 84,
+          "code": 2,
+          "rain_pct": 32
+        },
+        {
+          "h": 16,
+          "t_f": 82,
           "code": 3,
-          "rain_pct": 17
+          "rain_pct": 42
+        },
+        {
+          "h": 17,
+          "t_f": 80,
+          "code": 3,
+          "rain_pct": 41
         },
         {
           "h": 18,
-          "t_f": 82,
+          "t_f": 78,
           "code": 3,
-          "rain_pct": 19
+          "rain_pct": 33
         },
         {
           "h": 19,
-          "t_f": 80,
+          "t_f": 77,
           "code": 3,
-          "rain_pct": 20
+          "rain_pct": 26
         },
         {
           "h": 20,
-          "t_f": 80,
-          "code": 3,
-          "rain_pct": 19
+          "t_f": 76,
+          "code": 2,
+          "rain_pct": 20
         },
         {
           "h": 21,
-          "t_f": 79,
-          "code": 3,
-          "rain_pct": 17
+          "t_f": 76,
+          "code": 2,
+          "rain_pct": 14
         },
         {
           "h": 22,
-          "t_f": 79,
+          "t_f": 76,
           "code": 2,
-          "rain_pct": 15
+          "rain_pct": 10
         },
         {
           "h": 23,
-          "t_f": 78,
+          "t_f": 75,
           "code": 2,
-          "rain_pct": 13
+          "rain_pct": 8
         }
       ],
       "live_from": null
@@ -410,10 +410,10 @@
         "kind": "forecast",
         "code": 51,
         "label": "Drizzle",
-        "high_f": 84,
-        "low_f": 81,
-        "rain_pct": 39,
-        "wind_mph": 23,
+        "high_f": 82,
+        "low_f": 82,
+        "rain_pct": 18,
+        "wind_mph": 21,
         "feels_f": 88,
         "waves_ft": null
       },
@@ -433,159 +433,159 @@
       "tz_offset": -4,
       "wx": {
         "kind": "forecast",
-        "code": 53,
-        "label": "Drizzle",
-        "high_f": 84,
-        "low_f": 75,
-        "rain_pct": 53,
-        "wind_mph": 18,
-        "feels_f": 89,
+        "code": 3,
+        "label": "Cloudy",
+        "high_f": 82,
+        "low_f": 81,
+        "rain_pct": 10,
+        "wind_mph": 22,
+        "feels_f": 87,
         "waves_ft": null
       },
       "hourly": [
         {
           "h": 0,
           "t_f": 81,
-          "code": 1,
-          "rain_pct": 10
+          "code": 2,
+          "rain_pct": 13
         },
         {
           "h": 1,
           "t_f": 81,
           "code": 1,
-          "rain_pct": 10
+          "rain_pct": 17
         },
         {
           "h": 2,
           "t_f": 81,
           "code": 1,
-          "rain_pct": 10
+          "rain_pct": 19
         },
         {
           "h": 3,
           "t_f": 81,
-          "code": 53,
-          "rain_pct": 10
+          "code": 0,
+          "rain_pct": 20
         },
         {
           "h": 4,
           "t_f": 81,
-          "code": 53,
-          "rain_pct": 10
+          "code": 1,
+          "rain_pct": 19
         },
         {
           "h": 5,
-          "t_f": 80,
-          "code": 53,
-          "rain_pct": 11
+          "t_f": 81,
+          "code": 1,
+          "rain_pct": 19
         },
         {
           "h": 6,
-          "t_f": 80,
-          "code": 53,
-          "rain_pct": 12
+          "t_f": 82,
+          "code": 2,
+          "rain_pct": 20
         },
         {
           "h": 7,
-          "t_f": 80,
-          "code": 53,
-          "rain_pct": 13
+          "t_f": 82,
+          "code": 2,
+          "rain_pct": 22
         },
         {
           "h": 8,
-          "t_f": 80,
-          "code": 53,
-          "rain_pct": 16
+          "t_f": 82,
+          "code": 3,
+          "rain_pct": 23
         },
         {
           "h": 9,
-          "t_f": 81,
-          "code": 51,
-          "rain_pct": 22
+          "t_f": 82,
+          "code": 3,
+          "rain_pct": 21
         },
         {
           "h": 10,
           "t_f": 82,
-          "code": 51,
-          "rain_pct": 30
+          "code": 3,
+          "rain_pct": 18
         },
         {
           "h": 11,
           "t_f": 82,
-          "code": 51,
-          "rain_pct": 37
+          "code": 3,
+          "rain_pct": 16
         },
         {
           "h": 12,
-          "t_f": 83,
-          "code": 51,
-          "rain_pct": 44
+          "t_f": 82,
+          "code": 3,
+          "rain_pct": 14
         },
         {
           "h": 13,
-          "t_f": 84,
-          "code": 51,
-          "rain_pct": 50
+          "t_f": 82,
+          "code": 3,
+          "rain_pct": 13
         },
         {
           "h": 14,
-          "t_f": 84,
-          "code": 51,
-          "rain_pct": 53
+          "t_f": 82,
+          "code": 3,
+          "rain_pct": 13
         },
         {
           "h": 15,
-          "t_f": 84,
-          "code": 51,
-          "rain_pct": 50
+          "t_f": 82,
+          "code": 3,
+          "rain_pct": 12
         },
         {
           "h": 16,
-          "t_f": 84,
-          "code": 51,
-          "rain_pct": 43
+          "t_f": 82,
+          "code": 3,
+          "rain_pct": 10
         },
         {
           "h": 17,
-          "t_f": 83,
-          "code": 51,
-          "rain_pct": 35
+          "t_f": 82,
+          "code": 2,
+          "rain_pct": 7
         },
         {
           "h": 18,
-          "t_f": 83,
-          "code": 51,
-          "rain_pct": 27
+          "t_f": 82,
+          "code": 2,
+          "rain_pct": 5
         },
         {
           "h": 19,
           "t_f": 82,
-          "code": 51,
-          "rain_pct": 18
+          "code": 1,
+          "rain_pct": 4
         },
         {
           "h": 20,
-          "t_f": 82,
-          "code": 51,
-          "rain_pct": 12
+          "t_f": 81,
+          "code": 0,
+          "rain_pct": 3
         },
         {
           "h": 21,
           "t_f": 81,
-          "code": 51,
-          "rain_pct": 10
+          "code": 0,
+          "rain_pct": 3
         },
         {
           "h": 22,
-          "t_f": 80,
-          "code": 51,
-          "rain_pct": 9
+          "t_f": 81,
+          "code": 0,
+          "rain_pct": 5
         },
         {
           "h": 23,
-          "t_f": 80,
-          "code": 51,
-          "rain_pct": 10
+          "t_f": 81,
+          "code": 0,
+          "rain_pct": 6
         }
       ],
       "live_from": null
@@ -603,159 +603,159 @@
       "tz_offset": -4,
       "wx": {
         "kind": "forecast",
-        "code": 51,
-        "label": "Drizzle",
-        "high_f": 86,
-        "low_f": 78,
-        "rain_pct": 38,
+        "code": 3,
+        "label": "Cloudy",
+        "high_f": 90,
+        "low_f": 79,
+        "rain_pct": 28,
         "wind_mph": 13,
-        "feels_f": 91,
+        "feels_f": 95,
         "waves_ft": null
       },
       "hourly": [
         {
           "h": 0,
-          "t_f": 79,
-          "code": 51,
-          "rain_pct": 11
+          "t_f": 80,
+          "code": 2,
+          "rain_pct": 19
         },
         {
           "h": 1,
-          "t_f": 79,
-          "code": 51,
-          "rain_pct": 12
+          "t_f": 80,
+          "code": 2,
+          "rain_pct": 21
         },
         {
           "h": 2,
-          "t_f": 79,
-          "code": 51,
-          "rain_pct": 14
+          "t_f": 80,
+          "code": 3,
+          "rain_pct": 23
         },
         {
           "h": 3,
-          "t_f": 79,
-          "code": 51,
-          "rain_pct": 17
+          "t_f": 80,
+          "code": 3,
+          "rain_pct": 25
         },
         {
           "h": 4,
           "t_f": 79,
-          "code": 51,
-          "rain_pct": 21
+          "code": 3,
+          "rain_pct": 26
         },
         {
           "h": 5,
           "t_f": 80,
-          "code": 51,
-          "rain_pct": 25
+          "code": 3,
+          "rain_pct": 27
         },
         {
           "h": 6,
           "t_f": 80,
-          "code": 51,
-          "rain_pct": 29
+          "code": 3,
+          "rain_pct": 28
         },
         {
           "h": 7,
-          "t_f": 80,
-          "code": 51,
-          "rain_pct": 32
+          "t_f": 81,
+          "code": 2,
+          "rain_pct": 28
         },
         {
           "h": 8,
-          "t_f": 81,
-          "code": 51,
-          "rain_pct": 35
+          "t_f": 82,
+          "code": 2,
+          "rain_pct": 29
         },
         {
           "h": 9,
-          "t_f": 82,
-          "code": 51,
-          "rain_pct": 37
+          "t_f": 85,
+          "code": 2,
+          "rain_pct": 29
         },
         {
           "h": 10,
-          "t_f": 83,
-          "code": 51,
-          "rain_pct": 38
+          "t_f": 87,
+          "code": 3,
+          "rain_pct": 30
         },
         {
           "h": 11,
-          "t_f": 84,
-          "code": 51,
-          "rain_pct": 38
+          "t_f": 89,
+          "code": 3,
+          "rain_pct": 30
         },
         {
           "h": 12,
-          "t_f": 84,
-          "code": 51,
-          "rain_pct": 38
+          "t_f": 90,
+          "code": 3,
+          "rain_pct": 30
         },
         {
           "h": 13,
-          "t_f": 85,
-          "code": 51,
-          "rain_pct": 37
+          "t_f": 90,
+          "code": 2,
+          "rain_pct": 30
         },
         {
           "h": 14,
-          "t_f": 85,
-          "code": 51,
-          "rain_pct": 35
+          "t_f": 90,
+          "code": 2,
+          "rain_pct": 29
         },
         {
           "h": 15,
-          "t_f": 85,
-          "code": 51,
-          "rain_pct": 32
-        },
-        {
-          "h": 16,
-          "t_f": 84,
-          "code": 51,
+          "t_f": 88,
+          "code": 1,
           "rain_pct": 27
         },
         {
-          "h": 17,
-          "t_f": 83,
-          "code": 51,
+          "h": 16,
+          "t_f": 86,
+          "code": 1,
           "rain_pct": 23
         },
         {
+          "h": 17,
+          "t_f": 84,
+          "code": 0,
+          "rain_pct": 20
+        },
+        {
           "h": 18,
-          "t_f": 82,
-          "code": 51,
-          "rain_pct": 19
+          "t_f": 83,
+          "code": 0,
+          "rain_pct": 17
         },
         {
           "h": 19,
           "t_f": 81,
-          "code": 51,
+          "code": 0,
           "rain_pct": 15
         },
         {
           "h": 20,
-          "t_f": 81,
-          "code": 51,
-          "rain_pct": 12
+          "t_f": 80,
+          "code": 0,
+          "rain_pct": 13
         },
         {
           "h": 21,
           "t_f": 80,
           "code": 0,
-          "rain_pct": 11
+          "rain_pct": 13
         },
         {
           "h": 22,
           "t_f": 80,
           "code": 0,
-          "rain_pct": 11
+          "rain_pct": 14
         },
         {
           "h": 23,
           "t_f": 80,
           "code": 0,
-          "rain_pct": 12
+          "rain_pct": 16
         }
       ],
       "live_from": null
@@ -772,18 +772,18 @@
       "all_aboard": null,
       "tz_offset": -5,
       "wx": {
-        "kind": "forecast",
+        "kind": "outlook",
         "code": 51,
-        "label": "Drizzle",
-        "high_f": 93,
-        "low_f": 78,
-        "rain_pct": 34,
-        "wind_mph": 14,
-        "feels_f": 96,
+        "label": "Often rainy",
+        "high_f": 85,
+        "low_f": 74,
+        "rain_pct": null,
+        "wind_mph": null,
+        "feels_f": null,
         "waves_ft": null
       },
       "hourly": null,
-      "live_from": null
+      "live_from": "2026-11-26"
     },
     {
       "date": "2026-12-07",
@@ -797,163 +797,18 @@
       "all_aboard": "15:30",
       "tz_offset": -5,
       "wx": {
-        "kind": "forecast",
+        "kind": "outlook",
         "code": 51,
-        "label": "Drizzle",
-        "high_f": 89,
-        "low_f": 79,
-        "rain_pct": 39,
-        "wind_mph": 7,
-        "feels_f": 97,
+        "label": "Often rainy",
+        "high_f": 87,
+        "low_f": 76,
+        "rain_pct": null,
+        "wind_mph": null,
+        "feels_f": null,
         "waves_ft": null
       },
-      "hourly": [
-        {
-          "h": 0,
-          "t_f": 80,
-          "code": 3,
-          "rain_pct": 3
-        },
-        {
-          "h": 1,
-          "t_f": 80,
-          "code": 3,
-          "rain_pct": 0
-        },
-        {
-          "h": 2,
-          "t_f": 80,
-          "code": 3,
-          "rain_pct": 0
-        },
-        {
-          "h": 3,
-          "t_f": 79,
-          "code": 2,
-          "rain_pct": 0
-        },
-        {
-          "h": 4,
-          "t_f": 79,
-          "code": 2,
-          "rain_pct": 0
-        },
-        {
-          "h": 5,
-          "t_f": 80,
-          "code": 1,
-          "rain_pct": 0
-        },
-        {
-          "h": 6,
-          "t_f": 80,
-          "code": 0,
-          "rain_pct": 0
-        },
-        {
-          "h": 7,
-          "t_f": 80,
-          "code": 0,
-          "rain_pct": 0
-        },
-        {
-          "h": 8,
-          "t_f": 81,
-          "code": 51,
-          "rain_pct": 6
-        },
-        {
-          "h": 9,
-          "t_f": 82,
-          "code": 51,
-          "rain_pct": 13
-        },
-        {
-          "h": 10,
-          "t_f": 84,
-          "code": 51,
-          "rain_pct": 21
-        },
-        {
-          "h": 11,
-          "t_f": 85,
-          "code": 51,
-          "rain_pct": 28
-        },
-        {
-          "h": 12,
-          "t_f": 86,
-          "code": 51,
-          "rain_pct": 35
-        },
-        {
-          "h": 13,
-          "t_f": 86,
-          "code": 51,
-          "rain_pct": 39
-        },
-        {
-          "h": 14,
-          "t_f": 87,
-          "code": 0,
-          "rain_pct": 39
-        },
-        {
-          "h": 15,
-          "t_f": 86,
-          "code": 0,
-          "rain_pct": 36
-        },
-        {
-          "h": 16,
-          "t_f": 86,
-          "code": 0,
-          "rain_pct": 32
-        },
-        {
-          "h": 17,
-          "t_f": 85,
-          "code": 0,
-          "rain_pct": 28
-        },
-        {
-          "h": 18,
-          "t_f": 84,
-          "code": 0,
-          "rain_pct": 23
-        },
-        {
-          "h": 19,
-          "t_f": 83,
-          "code": 0,
-          "rain_pct": 18
-        },
-        {
-          "h": 20,
-          "t_f": 83,
-          "code": 0,
-          "rain_pct": 14
-        },
-        {
-          "h": 21,
-          "t_f": 82,
-          "code": 0,
-          "rain_pct": 11
-        },
-        {
-          "h": 22,
-          "t_f": 81,
-          "code": 0,
-          "rain_pct": 8
-        },
-        {
-          "h": 23,
-          "t_f": 80,
-          "code": 0,
-          "rain_pct": 5
-        }
-      ],
-      "live_from": null
+      "hourly": null,
+      "live_from": "2026-11-27"
     },
     {
       "date": "2026-12-08",
@@ -967,163 +822,18 @@
       "all_aboard": "18:00",
       "tz_offset": -5,
       "wx": {
-        "kind": "forecast",
-        "code": 53,
-        "label": "Drizzle",
-        "high_f": 86,
-        "low_f": 77,
-        "rain_pct": 61,
-        "wind_mph": 12,
-        "feels_f": 94,
+        "kind": "outlook",
+        "code": 51,
+        "label": "Often rainy",
+        "high_f": 85,
+        "low_f": 76,
+        "rain_pct": null,
+        "wind_mph": null,
+        "feels_f": null,
         "waves_ft": null
       },
-      "hourly": [
-        {
-          "h": 0,
-          "t_f": 78,
-          "code": 2,
-          "rain_pct": 40
-        },
-        {
-          "h": 1,
-          "t_f": 78,
-          "code": 1,
-          "rain_pct": 39
-        },
-        {
-          "h": 2,
-          "t_f": 78,
-          "code": 1,
-          "rain_pct": 38
-        },
-        {
-          "h": 3,
-          "t_f": 78,
-          "code": 1,
-          "rain_pct": 37
-        },
-        {
-          "h": 4,
-          "t_f": 78,
-          "code": 1,
-          "rain_pct": 37
-        },
-        {
-          "h": 5,
-          "t_f": 78,
-          "code": 1,
-          "rain_pct": 37
-        },
-        {
-          "h": 6,
-          "t_f": 78,
-          "code": 0,
-          "rain_pct": 38
-        },
-        {
-          "h": 7,
-          "t_f": 79,
-          "code": 0,
-          "rain_pct": 39
-        },
-        {
-          "h": 8,
-          "t_f": 80,
-          "code": 51,
-          "rain_pct": 42
-        },
-        {
-          "h": 9,
-          "t_f": 81,
-          "code": 51,
-          "rain_pct": 45
-        },
-        {
-          "h": 10,
-          "t_f": 82,
-          "code": 51,
-          "rain_pct": 49
-        },
-        {
-          "h": 11,
-          "t_f": 84,
-          "code": 51,
-          "rain_pct": 53
-        },
-        {
-          "h": 12,
-          "t_f": 85,
-          "code": 51,
-          "rain_pct": 56
-        },
-        {
-          "h": 13,
-          "t_f": 85,
-          "code": 51,
-          "rain_pct": 59
-        },
-        {
-          "h": 14,
-          "t_f": 84,
-          "code": 53,
-          "rain_pct": 60
-        },
-        {
-          "h": 15,
-          "t_f": 83,
-          "code": 53,
-          "rain_pct": 61
-        },
-        {
-          "h": 16,
-          "t_f": 82,
-          "code": 53,
-          "rain_pct": 61
-        },
-        {
-          "h": 17,
-          "t_f": 80,
-          "code": 53,
-          "rain_pct": 61
-        },
-        {
-          "h": 18,
-          "t_f": 79,
-          "code": 53,
-          "rain_pct": 59
-        },
-        {
-          "h": 19,
-          "t_f": 78,
-          "code": 53,
-          "rain_pct": 57
-        },
-        {
-          "h": 20,
-          "t_f": 77,
-          "code": 1,
-          "rain_pct": 53
-        },
-        {
-          "h": 21,
-          "t_f": 77,
-          "code": 1,
-          "rain_pct": 47
-        },
-        {
-          "h": 22,
-          "t_f": 77,
-          "code": 1,
-          "rain_pct": 42
-        },
-        {
-          "h": 23,
-          "t_f": 77,
-          "code": 1,
-          "rain_pct": 37
-        }
-      ],
-      "live_from": null
+      "hourly": null,
+      "live_from": "2026-11-28"
     },
     {
       "date": "2026-12-09",
@@ -1137,163 +847,18 @@
       "all_aboard": "14:30",
       "tz_offset": -6,
       "wx": {
-        "kind": "forecast",
-        "code": 80,
-        "label": "Light showers",
-        "high_f": 85,
-        "low_f": 73,
-        "rain_pct": 68,
-        "wind_mph": 3,
-        "feels_f": 97,
+        "kind": "outlook",
+        "code": 63,
+        "label": "Often rainy",
+        "high_f": 82,
+        "low_f": 71,
+        "rain_pct": null,
+        "wind_mph": null,
+        "feels_f": null,
         "waves_ft": null
       },
-      "hourly": [
-        {
-          "h": 0,
-          "t_f": 74,
-          "code": 51,
-          "rain_pct": 37
-        },
-        {
-          "h": 1,
-          "t_f": 74,
-          "code": 53,
-          "rain_pct": 36
-        },
-        {
-          "h": 2,
-          "t_f": 74,
-          "code": 53,
-          "rain_pct": 36
-        },
-        {
-          "h": 3,
-          "t_f": 73,
-          "code": 53,
-          "rain_pct": 36
-        },
-        {
-          "h": 4,
-          "t_f": 73,
-          "code": 53,
-          "rain_pct": 36
-        },
-        {
-          "h": 5,
-          "t_f": 73,
-          "code": 53,
-          "rain_pct": 37
-        },
-        {
-          "h": 6,
-          "t_f": 73,
-          "code": 53,
-          "rain_pct": 42
-        },
-        {
-          "h": 7,
-          "t_f": 77,
-          "code": 1,
-          "rain_pct": 47
-        },
-        {
-          "h": 8,
-          "t_f": 81,
-          "code": 1,
-          "rain_pct": 51
-        },
-        {
-          "h": 9,
-          "t_f": 84,
-          "code": 1,
-          "rain_pct": 54
-        },
-        {
-          "h": 10,
-          "t_f": 85,
-          "code": 53,
-          "rain_pct": 53
-        },
-        {
-          "h": 11,
-          "t_f": 84,
-          "code": 53,
-          "rain_pct": 52
-        },
-        {
-          "h": 12,
-          "t_f": 84,
-          "code": 53,
-          "rain_pct": 52
-        },
-        {
-          "h": 13,
-          "t_f": 83,
-          "code": 53,
-          "rain_pct": 54
-        },
-        {
-          "h": 14,
-          "t_f": 83,
-          "code": 53,
-          "rain_pct": 57
-        },
-        {
-          "h": 15,
-          "t_f": 82,
-          "code": 53,
-          "rain_pct": 60
-        },
-        {
-          "h": 16,
-          "t_f": 80,
-          "code": 80,
-          "rain_pct": 63
-        },
-        {
-          "h": 17,
-          "t_f": 78,
-          "code": 80,
-          "rain_pct": 66
-        },
-        {
-          "h": 18,
-          "t_f": 76,
-          "code": 80,
-          "rain_pct": 68
-        },
-        {
-          "h": 19,
-          "t_f": 75,
-          "code": 53,
-          "rain_pct": 68
-        },
-        {
-          "h": 20,
-          "t_f": 75,
-          "code": 53,
-          "rain_pct": 66
-        },
-        {
-          "h": 21,
-          "t_f": 75,
-          "code": 53,
-          "rain_pct": 64
-        },
-        {
-          "h": 22,
-          "t_f": 74,
-          "code": 3,
-          "rain_pct": 62
-        },
-        {
-          "h": 23,
-          "t_f": 74,
-          "code": 3,
-          "rain_pct": 60
-        }
-      ],
-      "live_from": null
+      "hourly": null,
+      "live_from": "2026-11-29"
     },
     {
       "date": "2026-12-10",
@@ -1307,18 +872,18 @@
       "all_aboard": null,
       "tz_offset": -6,
       "wx": {
-        "kind": "forecast",
-        "code": null,
-        "label": "Cloudy",
-        "high_f": null,
-        "low_f": null,
-        "rain_pct": 52,
+        "kind": "outlook",
+        "code": 65,
+        "label": "Often rainy",
+        "high_f": 79,
+        "low_f": 68,
+        "rain_pct": null,
         "wind_mph": null,
         "feels_f": null,
         "waves_ft": null
       },
       "hourly": null,
-      "live_from": null
+      "live_from": "2026-11-30"
     },
     {
       "date": "2026-12-11",
@@ -1358,10 +923,10 @@
       "tz_offset": -6,
       "wx": {
         "kind": "outlook",
-        "code": 3,
+        "code": 51,
         "label": "Often rainy",
-        "high_f": 77,
-        "low_f": 74,
+        "high_f": 76,
+        "low_f": 72,
         "rain_pct": null,
         "wind_mph": null,
         "feels_f": null,
