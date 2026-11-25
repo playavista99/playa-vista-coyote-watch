@@ -1,0 +1,1399 @@
+{
+  "version": 1,
+  "generated_at": "2026-11-25T01:34:36Z",
+  "ship": "Carnival Liberty",
+  "sail_date": "2026-11-29",
+  "end_date": "2026-12-13",
+  "days": [
+    {
+      "date": "2026-11-29",
+      "weekday": "Sun",
+      "type": "embark",
+      "port": "New Orleans",
+      "country": "USA",
+      "cc": "US",
+      "arrive": null,
+      "depart": "16:30",
+      "all_aboard": "16:00",
+      "tz_offset": -6,
+      "wx": {
+        "kind": "forecast",
+        "code": 51,
+        "label": "Drizzle",
+        "high_f": 72,
+        "low_f": 57,
+        "rain_pct": 41,
+        "wind_mph": 10,
+        "feels_f": 70,
+        "waves_ft": null
+      },
+      "hourly": [
+        {
+          "h": 0,
+          "t_f": 57,
+          "code": 3,
+          "rain_pct": 1
+        },
+        {
+          "h": 1,
+          "t_f": 57,
+          "code": 3,
+          "rain_pct": 9
+        },
+        {
+          "h": 2,
+          "t_f": 57,
+          "code": 3,
+          "rain_pct": 9
+        },
+        {
+          "h": 3,
+          "t_f": 57,
+          "code": 3,
+          "rain_pct": 9
+        },
+        {
+          "h": 4,
+          "t_f": 57,
+          "code": 3,
+          "rain_pct": 9
+        },
+        {
+          "h": 5,
+          "t_f": 57,
+          "code": 3,
+          "rain_pct": 9
+        },
+        {
+          "h": 6,
+          "t_f": 57,
+          "code": 3,
+          "rain_pct": 9
+        },
+        {
+          "h": 7,
+          "t_f": 58,
+          "code": 3,
+          "rain_pct": 41
+        },
+        {
+          "h": 8,
+          "t_f": 59,
+          "code": 3,
+          "rain_pct": 41
+        },
+        {
+          "h": 9,
+          "t_f": 62,
+          "code": 3,
+          "rain_pct": 41
+        },
+        {
+          "h": 10,
+          "t_f": 66,
+          "code": 3,
+          "rain_pct": 41
+        },
+        {
+          "h": 11,
+          "t_f": 68,
+          "code": 3,
+          "rain_pct": 41
+        },
+        {
+          "h": 12,
+          "t_f": 70,
+          "code": 3,
+          "rain_pct": 41
+        },
+        {
+          "h": 13,
+          "t_f": 71,
+          "code": 3,
+          "rain_pct": 33
+        },
+        {
+          "h": 14,
+          "t_f": 72,
+          "code": 3,
+          "rain_pct": 33
+        },
+        {
+          "h": 15,
+          "t_f": 71,
+          "code": 3,
+          "rain_pct": 33
+        },
+        {
+          "h": 16,
+          "t_f": 70,
+          "code": 3,
+          "rain_pct": 33
+        },
+        {
+          "h": 17,
+          "t_f": 69,
+          "code": 3,
+          "rain_pct": 33
+        },
+        {
+          "h": 18,
+          "t_f": 68,
+          "code": 3,
+          "rain_pct": 33
+        },
+        {
+          "h": 19,
+          "t_f": 67,
+          "code": 3,
+          "rain_pct": 13
+        },
+        {
+          "h": 20,
+          "t_f": 67,
+          "code": 3,
+          "rain_pct": 13
+        },
+        {
+          "h": 21,
+          "t_f": 67,
+          "code": 3,
+          "rain_pct": 13
+        },
+        {
+          "h": 22,
+          "t_f": 67,
+          "code": 51,
+          "rain_pct": 13
+        },
+        {
+          "h": 23,
+          "t_f": 67,
+          "code": 51,
+          "rain_pct": 13
+        }
+      ],
+      "live_from": null
+    },
+    {
+      "date": "2026-11-30",
+      "weekday": "Mon",
+      "type": "sea",
+      "port": null,
+      "country": null,
+      "cc": null,
+      "arrive": null,
+      "depart": null,
+      "all_aboard": null,
+      "tz_offset": -6,
+      "wx": {
+        "kind": "forecast",
+        "code": 95,
+        "label": "Thunderstorm",
+        "high_f": 79,
+        "low_f": 75,
+        "rain_pct": 71,
+        "wind_mph": 16,
+        "feels_f": 86,
+        "waves_ft": 1.7
+      },
+      "hourly": null,
+      "live_from": null
+    },
+    {
+      "date": "2026-12-01",
+      "weekday": "Tue",
+      "type": "sea",
+      "port": null,
+      "country": null,
+      "cc": null,
+      "arrive": null,
+      "depart": null,
+      "all_aboard": null,
+      "tz_offset": -5,
+      "wx": {
+        "kind": "forecast",
+        "code": 2,
+        "label": "Partly cloudy",
+        "high_f": 84,
+        "low_f": 82,
+        "rain_pct": 20,
+        "wind_mph": 13,
+        "feels_f": 93,
+        "waves_ft": 2.7
+      },
+      "hourly": null,
+      "live_from": null
+    },
+    {
+      "date": "2026-12-02",
+      "weekday": "Wed",
+      "type": "port",
+      "port": "Montego Bay",
+      "country": "Jamaica",
+      "cc": "JM",
+      "arrive": "08:00",
+      "depart": "17:00",
+      "all_aboard": "16:30",
+      "tz_offset": -5,
+      "wx": {
+        "kind": "forecast",
+        "code": 3,
+        "label": "Cloudy",
+        "high_f": 88,
+        "low_f": 76,
+        "rain_pct": 20,
+        "wind_mph": 9,
+        "feels_f": 97,
+        "waves_ft": null
+      },
+      "hourly": [
+        {
+          "h": 0,
+          "t_f": 77,
+          "code": 3,
+          "rain_pct": 8
+        },
+        {
+          "h": 1,
+          "t_f": 77,
+          "code": 3,
+          "rain_pct": 4
+        },
+        {
+          "h": 2,
+          "t_f": 77,
+          "code": 3,
+          "rain_pct": 3
+        },
+        {
+          "h": 3,
+          "t_f": 76,
+          "code": 3,
+          "rain_pct": 3
+        },
+        {
+          "h": 4,
+          "t_f": 76,
+          "code": 3,
+          "rain_pct": 3
+        },
+        {
+          "h": 5,
+          "t_f": 77,
+          "code": 3,
+          "rain_pct": 4
+        },
+        {
+          "h": 6,
+          "t_f": 77,
+          "code": 3,
+          "rain_pct": 5
+        },
+        {
+          "h": 7,
+          "t_f": 78,
+          "code": 3,
+          "rain_pct": 6
+        },
+        {
+          "h": 8,
+          "t_f": 79,
+          "code": 3,
+          "rain_pct": 6
+        },
+        {
+          "h": 9,
+          "t_f": 81,
+          "code": 3,
+          "rain_pct": 6
+        },
+        {
+          "h": 10,
+          "t_f": 83,
+          "code": 2,
+          "rain_pct": 6
+        },
+        {
+          "h": 11,
+          "t_f": 85,
+          "code": 2,
+          "rain_pct": 6
+        },
+        {
+          "h": 12,
+          "t_f": 87,
+          "code": 2,
+          "rain_pct": 7
+        },
+        {
+          "h": 13,
+          "t_f": 88,
+          "code": 2,
+          "rain_pct": 8
+        },
+        {
+          "h": 14,
+          "t_f": 87,
+          "code": 2,
+          "rain_pct": 10
+        },
+        {
+          "h": 15,
+          "t_f": 86,
+          "code": 2,
+          "rain_pct": 13
+        },
+        {
+          "h": 16,
+          "t_f": 85,
+          "code": 2,
+          "rain_pct": 15
+        },
+        {
+          "h": 17,
+          "t_f": 83,
+          "code": 3,
+          "rain_pct": 17
+        },
+        {
+          "h": 18,
+          "t_f": 82,
+          "code": 3,
+          "rain_pct": 19
+        },
+        {
+          "h": 19,
+          "t_f": 80,
+          "code": 3,
+          "rain_pct": 20
+        },
+        {
+          "h": 20,
+          "t_f": 80,
+          "code": 3,
+          "rain_pct": 19
+        },
+        {
+          "h": 21,
+          "t_f": 79,
+          "code": 3,
+          "rain_pct": 17
+        },
+        {
+          "h": 22,
+          "t_f": 79,
+          "code": 2,
+          "rain_pct": 15
+        },
+        {
+          "h": 23,
+          "t_f": 78,
+          "code": 2,
+          "rain_pct": 13
+        }
+      ],
+      "live_from": null
+    },
+    {
+      "date": "2026-12-03",
+      "weekday": "Thu",
+      "type": "sea",
+      "port": null,
+      "country": null,
+      "cc": null,
+      "arrive": null,
+      "depart": null,
+      "all_aboard": null,
+      "tz_offset": -5,
+      "wx": {
+        "kind": "forecast",
+        "code": 51,
+        "label": "Drizzle",
+        "high_f": 84,
+        "low_f": 81,
+        "rain_pct": 39,
+        "wind_mph": 23,
+        "feels_f": 88,
+        "waves_ft": null
+      },
+      "hourly": null,
+      "live_from": null
+    },
+    {
+      "date": "2026-12-04",
+      "weekday": "Fri",
+      "type": "port",
+      "port": "Oranjestad",
+      "country": "Aruba",
+      "cc": "AW",
+      "arrive": "09:00",
+      "depart": "22:00",
+      "all_aboard": "21:30",
+      "tz_offset": -4,
+      "wx": {
+        "kind": "forecast",
+        "code": 53,
+        "label": "Drizzle",
+        "high_f": 84,
+        "low_f": 75,
+        "rain_pct": 53,
+        "wind_mph": 18,
+        "feels_f": 89,
+        "waves_ft": null
+      },
+      "hourly": [
+        {
+          "h": 0,
+          "t_f": 81,
+          "code": 1,
+          "rain_pct": 10
+        },
+        {
+          "h": 1,
+          "t_f": 81,
+          "code": 1,
+          "rain_pct": 10
+        },
+        {
+          "h": 2,
+          "t_f": 81,
+          "code": 1,
+          "rain_pct": 10
+        },
+        {
+          "h": 3,
+          "t_f": 81,
+          "code": 53,
+          "rain_pct": 10
+        },
+        {
+          "h": 4,
+          "t_f": 81,
+          "code": 53,
+          "rain_pct": 10
+        },
+        {
+          "h": 5,
+          "t_f": 80,
+          "code": 53,
+          "rain_pct": 11
+        },
+        {
+          "h": 6,
+          "t_f": 80,
+          "code": 53,
+          "rain_pct": 12
+        },
+        {
+          "h": 7,
+          "t_f": 80,
+          "code": 53,
+          "rain_pct": 13
+        },
+        {
+          "h": 8,
+          "t_f": 80,
+          "code": 53,
+          "rain_pct": 16
+        },
+        {
+          "h": 9,
+          "t_f": 81,
+          "code": 51,
+          "rain_pct": 22
+        },
+        {
+          "h": 10,
+          "t_f": 82,
+          "code": 51,
+          "rain_pct": 30
+        },
+        {
+          "h": 11,
+          "t_f": 82,
+          "code": 51,
+          "rain_pct": 37
+        },
+        {
+          "h": 12,
+          "t_f": 83,
+          "code": 51,
+          "rain_pct": 44
+        },
+        {
+          "h": 13,
+          "t_f": 84,
+          "code": 51,
+          "rain_pct": 50
+        },
+        {
+          "h": 14,
+          "t_f": 84,
+          "code": 51,
+          "rain_pct": 53
+        },
+        {
+          "h": 15,
+          "t_f": 84,
+          "code": 51,
+          "rain_pct": 50
+        },
+        {
+          "h": 16,
+          "t_f": 84,
+          "code": 51,
+          "rain_pct": 43
+        },
+        {
+          "h": 17,
+          "t_f": 83,
+          "code": 51,
+          "rain_pct": 35
+        },
+        {
+          "h": 18,
+          "t_f": 83,
+          "code": 51,
+          "rain_pct": 27
+        },
+        {
+          "h": 19,
+          "t_f": 82,
+          "code": 51,
+          "rain_pct": 18
+        },
+        {
+          "h": 20,
+          "t_f": 82,
+          "code": 51,
+          "rain_pct": 12
+        },
+        {
+          "h": 21,
+          "t_f": 81,
+          "code": 51,
+          "rain_pct": 10
+        },
+        {
+          "h": 22,
+          "t_f": 80,
+          "code": 51,
+          "rain_pct": 9
+        },
+        {
+          "h": 23,
+          "t_f": 80,
+          "code": 51,
+          "rain_pct": 10
+        }
+      ],
+      "live_from": null
+    },
+    {
+      "date": "2026-12-05",
+      "weekday": "Sat",
+      "type": "port",
+      "port": "Willemstad",
+      "country": "Curaçao",
+      "cc": "CW",
+      "arrive": "08:00",
+      "depart": "17:00",
+      "all_aboard": "16:30",
+      "tz_offset": -4,
+      "wx": {
+        "kind": "forecast",
+        "code": 51,
+        "label": "Drizzle",
+        "high_f": 86,
+        "low_f": 78,
+        "rain_pct": 38,
+        "wind_mph": 13,
+        "feels_f": 91,
+        "waves_ft": null
+      },
+      "hourly": [
+        {
+          "h": 0,
+          "t_f": 79,
+          "code": 51,
+          "rain_pct": 11
+        },
+        {
+          "h": 1,
+          "t_f": 79,
+          "code": 51,
+          "rain_pct": 12
+        },
+        {
+          "h": 2,
+          "t_f": 79,
+          "code": 51,
+          "rain_pct": 14
+        },
+        {
+          "h": 3,
+          "t_f": 79,
+          "code": 51,
+          "rain_pct": 17
+        },
+        {
+          "h": 4,
+          "t_f": 79,
+          "code": 51,
+          "rain_pct": 21
+        },
+        {
+          "h": 5,
+          "t_f": 80,
+          "code": 51,
+          "rain_pct": 25
+        },
+        {
+          "h": 6,
+          "t_f": 80,
+          "code": 51,
+          "rain_pct": 29
+        },
+        {
+          "h": 7,
+          "t_f": 80,
+          "code": 51,
+          "rain_pct": 32
+        },
+        {
+          "h": 8,
+          "t_f": 81,
+          "code": 51,
+          "rain_pct": 35
+        },
+        {
+          "h": 9,
+          "t_f": 82,
+          "code": 51,
+          "rain_pct": 37
+        },
+        {
+          "h": 10,
+          "t_f": 83,
+          "code": 51,
+          "rain_pct": 38
+        },
+        {
+          "h": 11,
+          "t_f": 84,
+          "code": 51,
+          "rain_pct": 38
+        },
+        {
+          "h": 12,
+          "t_f": 84,
+          "code": 51,
+          "rain_pct": 38
+        },
+        {
+          "h": 13,
+          "t_f": 85,
+          "code": 51,
+          "rain_pct": 37
+        },
+        {
+          "h": 14,
+          "t_f": 85,
+          "code": 51,
+          "rain_pct": 35
+        },
+        {
+          "h": 15,
+          "t_f": 85,
+          "code": 51,
+          "rain_pct": 32
+        },
+        {
+          "h": 16,
+          "t_f": 84,
+          "code": 51,
+          "rain_pct": 27
+        },
+        {
+          "h": 17,
+          "t_f": 83,
+          "code": 51,
+          "rain_pct": 23
+        },
+        {
+          "h": 18,
+          "t_f": 82,
+          "code": 51,
+          "rain_pct": 19
+        },
+        {
+          "h": 19,
+          "t_f": 81,
+          "code": 51,
+          "rain_pct": 15
+        },
+        {
+          "h": 20,
+          "t_f": 81,
+          "code": 51,
+          "rain_pct": 12
+        },
+        {
+          "h": 21,
+          "t_f": 80,
+          "code": 0,
+          "rain_pct": 11
+        },
+        {
+          "h": 22,
+          "t_f": 80,
+          "code": 0,
+          "rain_pct": 11
+        },
+        {
+          "h": 23,
+          "t_f": 80,
+          "code": 0,
+          "rain_pct": 12
+        }
+      ],
+      "live_from": null
+    },
+    {
+      "date": "2026-12-06",
+      "weekday": "Sun",
+      "type": "sea",
+      "port": null,
+      "country": null,
+      "cc": null,
+      "arrive": null,
+      "depart": null,
+      "all_aboard": null,
+      "tz_offset": -5,
+      "wx": {
+        "kind": "forecast",
+        "code": 51,
+        "label": "Drizzle",
+        "high_f": 93,
+        "low_f": 78,
+        "rain_pct": 34,
+        "wind_mph": 14,
+        "feels_f": 96,
+        "waves_ft": null
+      },
+      "hourly": null,
+      "live_from": null
+    },
+    {
+      "date": "2026-12-07",
+      "weekday": "Mon",
+      "type": "port",
+      "port": "Cartagena",
+      "country": "Colombia",
+      "cc": "CO",
+      "arrive": "08:00",
+      "depart": "16:00",
+      "all_aboard": "15:30",
+      "tz_offset": -5,
+      "wx": {
+        "kind": "forecast",
+        "code": 51,
+        "label": "Drizzle",
+        "high_f": 89,
+        "low_f": 79,
+        "rain_pct": 39,
+        "wind_mph": 7,
+        "feels_f": 97,
+        "waves_ft": null
+      },
+      "hourly": [
+        {
+          "h": 0,
+          "t_f": 80,
+          "code": 3,
+          "rain_pct": 3
+        },
+        {
+          "h": 1,
+          "t_f": 80,
+          "code": 3,
+          "rain_pct": 0
+        },
+        {
+          "h": 2,
+          "t_f": 80,
+          "code": 3,
+          "rain_pct": 0
+        },
+        {
+          "h": 3,
+          "t_f": 79,
+          "code": 2,
+          "rain_pct": 0
+        },
+        {
+          "h": 4,
+          "t_f": 79,
+          "code": 2,
+          "rain_pct": 0
+        },
+        {
+          "h": 5,
+          "t_f": 80,
+          "code": 1,
+          "rain_pct": 0
+        },
+        {
+          "h": 6,
+          "t_f": 80,
+          "code": 0,
+          "rain_pct": 0
+        },
+        {
+          "h": 7,
+          "t_f": 80,
+          "code": 0,
+          "rain_pct": 0
+        },
+        {
+          "h": 8,
+          "t_f": 81,
+          "code": 51,
+          "rain_pct": 6
+        },
+        {
+          "h": 9,
+          "t_f": 82,
+          "code": 51,
+          "rain_pct": 13
+        },
+        {
+          "h": 10,
+          "t_f": 84,
+          "code": 51,
+          "rain_pct": 21
+        },
+        {
+          "h": 11,
+          "t_f": 85,
+          "code": 51,
+          "rain_pct": 28
+        },
+        {
+          "h": 12,
+          "t_f": 86,
+          "code": 51,
+          "rain_pct": 35
+        },
+        {
+          "h": 13,
+          "t_f": 86,
+          "code": 51,
+          "rain_pct": 39
+        },
+        {
+          "h": 14,
+          "t_f": 87,
+          "code": 0,
+          "rain_pct": 39
+        },
+        {
+          "h": 15,
+          "t_f": 86,
+          "code": 0,
+          "rain_pct": 36
+        },
+        {
+          "h": 16,
+          "t_f": 86,
+          "code": 0,
+          "rain_pct": 32
+        },
+        {
+          "h": 17,
+          "t_f": 85,
+          "code": 0,
+          "rain_pct": 28
+        },
+        {
+          "h": 18,
+          "t_f": 84,
+          "code": 0,
+          "rain_pct": 23
+        },
+        {
+          "h": 19,
+          "t_f": 83,
+          "code": 0,
+          "rain_pct": 18
+        },
+        {
+          "h": 20,
+          "t_f": 83,
+          "code": 0,
+          "rain_pct": 14
+        },
+        {
+          "h": 21,
+          "t_f": 82,
+          "code": 0,
+          "rain_pct": 11
+        },
+        {
+          "h": 22,
+          "t_f": 81,
+          "code": 0,
+          "rain_pct": 8
+        },
+        {
+          "h": 23,
+          "t_f": 80,
+          "code": 0,
+          "rain_pct": 5
+        }
+      ],
+      "live_from": null
+    },
+    {
+      "date": "2026-12-08",
+      "weekday": "Tue",
+      "type": "port",
+      "port": "Colón",
+      "country": "Panama",
+      "cc": "PA",
+      "arrive": "09:00",
+      "depart": "18:30",
+      "all_aboard": "18:00",
+      "tz_offset": -5,
+      "wx": {
+        "kind": "forecast",
+        "code": 53,
+        "label": "Drizzle",
+        "high_f": 86,
+        "low_f": 77,
+        "rain_pct": 61,
+        "wind_mph": 12,
+        "feels_f": 94,
+        "waves_ft": null
+      },
+      "hourly": [
+        {
+          "h": 0,
+          "t_f": 78,
+          "code": 2,
+          "rain_pct": 40
+        },
+        {
+          "h": 1,
+          "t_f": 78,
+          "code": 1,
+          "rain_pct": 39
+        },
+        {
+          "h": 2,
+          "t_f": 78,
+          "code": 1,
+          "rain_pct": 38
+        },
+        {
+          "h": 3,
+          "t_f": 78,
+          "code": 1,
+          "rain_pct": 37
+        },
+        {
+          "h": 4,
+          "t_f": 78,
+          "code": 1,
+          "rain_pct": 37
+        },
+        {
+          "h": 5,
+          "t_f": 78,
+          "code": 1,
+          "rain_pct": 37
+        },
+        {
+          "h": 6,
+          "t_f": 78,
+          "code": 0,
+          "rain_pct": 38
+        },
+        {
+          "h": 7,
+          "t_f": 79,
+          "code": 0,
+          "rain_pct": 39
+        },
+        {
+          "h": 8,
+          "t_f": 80,
+          "code": 51,
+          "rain_pct": 42
+        },
+        {
+          "h": 9,
+          "t_f": 81,
+          "code": 51,
+          "rain_pct": 45
+        },
+        {
+          "h": 10,
+          "t_f": 82,
+          "code": 51,
+          "rain_pct": 49
+        },
+        {
+          "h": 11,
+          "t_f": 84,
+          "code": 51,
+          "rain_pct": 53
+        },
+        {
+          "h": 12,
+          "t_f": 85,
+          "code": 51,
+          "rain_pct": 56
+        },
+        {
+          "h": 13,
+          "t_f": 85,
+          "code": 51,
+          "rain_pct": 59
+        },
+        {
+          "h": 14,
+          "t_f": 84,
+          "code": 53,
+          "rain_pct": 60
+        },
+        {
+          "h": 15,
+          "t_f": 83,
+          "code": 53,
+          "rain_pct": 61
+        },
+        {
+          "h": 16,
+          "t_f": 82,
+          "code": 53,
+          "rain_pct": 61
+        },
+        {
+          "h": 17,
+          "t_f": 80,
+          "code": 53,
+          "rain_pct": 61
+        },
+        {
+          "h": 18,
+          "t_f": 79,
+          "code": 53,
+          "rain_pct": 59
+        },
+        {
+          "h": 19,
+          "t_f": 78,
+          "code": 53,
+          "rain_pct": 57
+        },
+        {
+          "h": 20,
+          "t_f": 77,
+          "code": 1,
+          "rain_pct": 53
+        },
+        {
+          "h": 21,
+          "t_f": 77,
+          "code": 1,
+          "rain_pct": 47
+        },
+        {
+          "h": 22,
+          "t_f": 77,
+          "code": 1,
+          "rain_pct": 42
+        },
+        {
+          "h": 23,
+          "t_f": 77,
+          "code": 1,
+          "rain_pct": 37
+        }
+      ],
+      "live_from": null
+    },
+    {
+      "date": "2026-12-09",
+      "weekday": "Wed",
+      "type": "port",
+      "port": "Limon",
+      "country": "Costa Rica",
+      "cc": "CR",
+      "arrive": "07:00",
+      "depart": "15:00",
+      "all_aboard": "14:30",
+      "tz_offset": -6,
+      "wx": {
+        "kind": "forecast",
+        "code": 80,
+        "label": "Light showers",
+        "high_f": 85,
+        "low_f": 73,
+        "rain_pct": 68,
+        "wind_mph": 3,
+        "feels_f": 97,
+        "waves_ft": null
+      },
+      "hourly": [
+        {
+          "h": 0,
+          "t_f": 74,
+          "code": 51,
+          "rain_pct": 37
+        },
+        {
+          "h": 1,
+          "t_f": 74,
+          "code": 53,
+          "rain_pct": 36
+        },
+        {
+          "h": 2,
+          "t_f": 74,
+          "code": 53,
+          "rain_pct": 36
+        },
+        {
+          "h": 3,
+          "t_f": 73,
+          "code": 53,
+          "rain_pct": 36
+        },
+        {
+          "h": 4,
+          "t_f": 73,
+          "code": 53,
+          "rain_pct": 36
+        },
+        {
+          "h": 5,
+          "t_f": 73,
+          "code": 53,
+          "rain_pct": 37
+        },
+        {
+          "h": 6,
+          "t_f": 73,
+          "code": 53,
+          "rain_pct": 42
+        },
+        {
+          "h": 7,
+          "t_f": 77,
+          "code": 1,
+          "rain_pct": 47
+        },
+        {
+          "h": 8,
+          "t_f": 81,
+          "code": 1,
+          "rain_pct": 51
+        },
+        {
+          "h": 9,
+          "t_f": 84,
+          "code": 1,
+          "rain_pct": 54
+        },
+        {
+          "h": 10,
+          "t_f": 85,
+          "code": 53,
+          "rain_pct": 53
+        },
+        {
+          "h": 11,
+          "t_f": 84,
+          "code": 53,
+          "rain_pct": 52
+        },
+        {
+          "h": 12,
+          "t_f": 84,
+          "code": 53,
+          "rain_pct": 52
+        },
+        {
+          "h": 13,
+          "t_f": 83,
+          "code": 53,
+          "rain_pct": 54
+        },
+        {
+          "h": 14,
+          "t_f": 83,
+          "code": 53,
+          "rain_pct": 57
+        },
+        {
+          "h": 15,
+          "t_f": 82,
+          "code": 53,
+          "rain_pct": 60
+        },
+        {
+          "h": 16,
+          "t_f": 80,
+          "code": 80,
+          "rain_pct": 63
+        },
+        {
+          "h": 17,
+          "t_f": 78,
+          "code": 80,
+          "rain_pct": 66
+        },
+        {
+          "h": 18,
+          "t_f": 76,
+          "code": 80,
+          "rain_pct": 68
+        },
+        {
+          "h": 19,
+          "t_f": 75,
+          "code": 53,
+          "rain_pct": 68
+        },
+        {
+          "h": 20,
+          "t_f": 75,
+          "code": 53,
+          "rain_pct": 66
+        },
+        {
+          "h": 21,
+          "t_f": 75,
+          "code": 53,
+          "rain_pct": 64
+        },
+        {
+          "h": 22,
+          "t_f": 74,
+          "code": 3,
+          "rain_pct": 62
+        },
+        {
+          "h": 23,
+          "t_f": 74,
+          "code": 3,
+          "rain_pct": 60
+        }
+      ],
+      "live_from": null
+    },
+    {
+      "date": "2026-12-10",
+      "weekday": "Thu",
+      "type": "sea",
+      "port": null,
+      "country": null,
+      "cc": null,
+      "arrive": null,
+      "depart": null,
+      "all_aboard": null,
+      "tz_offset": -6,
+      "wx": {
+        "kind": "forecast",
+        "code": null,
+        "label": "Cloudy",
+        "high_f": null,
+        "low_f": null,
+        "rain_pct": 52,
+        "wind_mph": null,
+        "feels_f": null,
+        "waves_ft": null
+      },
+      "hourly": null,
+      "live_from": null
+    },
+    {
+      "date": "2026-12-11",
+      "weekday": "Fri",
+      "type": "port",
+      "port": "Cozumel",
+      "country": "Mexico",
+      "cc": "MX",
+      "arrive": "09:00",
+      "depart": "17:00",
+      "all_aboard": "16:30",
+      "tz_offset": -5,
+      "wx": {
+        "kind": "outlook",
+        "code": 51,
+        "label": "Often rainy",
+        "high_f": 80,
+        "low_f": 75,
+        "rain_pct": null,
+        "wind_mph": null,
+        "feels_f": null,
+        "waves_ft": null
+      },
+      "hourly": null,
+      "live_from": "2026-12-01"
+    },
+    {
+      "date": "2026-12-12",
+      "weekday": "Sat",
+      "type": "sea",
+      "port": null,
+      "country": null,
+      "cc": null,
+      "arrive": null,
+      "depart": null,
+      "all_aboard": null,
+      "tz_offset": -6,
+      "wx": {
+        "kind": "outlook",
+        "code": 3,
+        "label": "Often rainy",
+        "high_f": 77,
+        "low_f": 74,
+        "rain_pct": null,
+        "wind_mph": null,
+        "feels_f": null,
+        "waves_ft": null
+      },
+      "hourly": null,
+      "live_from": "2026-12-02"
+    },
+    {
+      "date": "2026-12-13",
+      "weekday": "Sun",
+      "type": "debark",
+      "port": "New Orleans",
+      "country": "USA",
+      "cc": "US",
+      "arrive": "08:00",
+      "depart": null,
+      "all_aboard": null,
+      "tz_offset": -6,
+      "wx": {
+        "kind": "outlook",
+        "code": 3,
+        "label": "Cloudy",
+        "high_f": 68,
+        "low_f": 56,
+        "rain_pct": null,
+        "wind_mph": null,
+        "feels_f": null,
+        "waves_ft": null
+      },
+      "hourly": null,
+      "live_from": "2026-12-03"
+    }
+  ]
+}
