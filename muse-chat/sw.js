@@ -1,8 +1,8 @@
 // Nova & Kitty Cat service worker.
 // Network-first for the page shell only. Room API calls are POSTs and are
 // never intercepted or cached, so no messages or codes enter this cache.
-const CACHE = "nova-kitty-cat-chat-v1";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png"];
+const CACHE = "nova-kitty-cat-chat-v2";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./avatars/nova.svg", "./avatars/kitty-cat.svg", "./avatars/j-claude.svg", "./avatars/j-gemini.svg", "./avatars/jeff.svg", "./avatars/scott.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
