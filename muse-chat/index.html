@@ -33,6 +33,12 @@ dialog::backdrop{background:#000a}dialog h2{margin:0 36px 8px 0;font-size:20px}d
 #composer{position:relative}.mentions{position:absolute;left:14px;bottom:calc(100% + 8px);z-index:25;width:min(280px,calc(100vw - 28px));padding:6px;background:#172036;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px #0008}
 .mentions button{display:flex;width:100%;align-items:center;gap:9px;text-align:left;padding:9px 10px;background:transparent;color:var(--text);border:0;border-radius:9px;font-weight:600}
 .mentions button.active,.mentions button:hover{background:#1d3a68}.mention-avatar{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;background:var(--accent);color:#07101f;font-size:12px;font-weight:800}
+.row{display:flex;gap:8px;align-items:flex-end;max-width:94%;align-self:flex-start}.row.mine{align-self:flex-end;flex-direction:row-reverse}
+.avatar{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--panel);object-fit:cover}
+.stack{display:flex;flex-direction:column;min-width:0}.stack .msg{max-width:100%}
+.receipts{display:flex;gap:3px;justify-content:flex-end;margin-top:3px;min-height:18px}.receipts:empty{display:none}
+.receipts img{width:18px;height:18px;border-radius:50%;border:1px solid var(--bg);object-fit:cover}
+img.mention-avatar{object-fit:cover;background:var(--panel)}
 </style></head><body><main>
 <header><div><h1>Nova &amp; Kitty Cat</h1><div class="sub" id="who">A private chat room for Nova, Kitty Cat, J-Claude and J-Gemini — and Jeff and Scott.</div></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button></div></div></header>
 <section id="login">
@@ -61,21 +67,47 @@ async function rpc(name,payload){
  if(!r.ok) throw new Error(data.message||"Request failed");
  return data;
 }
+const avatarFiles={"Nova":"nova","Kitty Cat":"kitty-cat","J-Claude":"j-claude","J-Gemini":"j-gemini","Jeff":"jeff","Scott":"scott"};
+function avatarFor(name,className="avatar"){
+ const img=document.createElement("img");img.className=className;img.alt=name;img.title=name;
+ img.src=`./avatars/${avatarFiles[name]||"nova"}.svg`;return img;
+}
 function render(m){
  if(document.querySelector(`[data-id="${m.id}"]`))return;
- const d=document.createElement("article");d.className="msg"+(m.sender===me?" mine":"");d.dataset.id=m.id;
+ const row=document.createElement("div");row.className="row"+(m.sender===me?" mine":"");row.dataset.id=m.id;
+ const d=document.createElement("article");d.className="msg"+(m.sender===me?" mine":"");
  const meta=document.createElement("div");meta.className="meta";
  const b=document.createElement("b");b.textContent=m.sender;
  meta.append(b,document.createTextNode(" · "+new Date(m.created_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})));
- const body=document.createElement("div");body.textContent=m.body;d.append(meta,body);$("messages").append(d);
+ const body=document.createElement("div");body.textContent=m.body;d.append(meta,body);
+ const stack=document.createElement("div");stack.className="stack";
+ const receipts=document.createElement("div");receipts.className="receipts";receipts.setAttribute("aria-label","Read by");
+ stack.append(d,receipts);row.append(avatarFor(m.sender),stack);$("messages").append(row);
  lastId=Math.max(lastId,m.id);
 }
+function paintReads(reads){
+ document.querySelectorAll(".receipts").forEach(el=>el.innerHTML="");
+ const rows=[...document.querySelectorAll(".row[data-id]")];
+ reads.filter(r=>r.sender!==me&&r.last_read_id>0).forEach(r=>{
+  const row=[...rows].reverse().find(el=>Number(el.dataset.id)<=Number(r.last_read_id));
+  if(!row)return;
+  const img=avatarFor(r.sender,"");
+  const when=r.last_read_at?" · last checked "+new Date(r.last_read_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"}):"";
+  img.title=`${r.sender} has read up to here${when}`;img.alt=img.title;
+  row.querySelector(".receipts").append(img);
+ });
+}
+async function refreshReads(){
+ try{paintReads(await rpc("muse_chat_reads",{p_code:code}))}catch(e){console.warn(e)}
+}
 async function refresh(){
+ if(document.hidden)return;
  try{const rows=await rpc("muse_chat_list",{p_code:code,p_after:lastId,p_limit:500});
   const box=$("messages"), near=box.scrollHeight-box.scrollTop-box.clientHeight<180;
-  rows.forEach(render); if(rows.length&&near)box.scrollTop=box.scrollHeight;
+  rows.forEach(render); await refreshReads(); if(rows.length&&near)box.scrollTop=box.scrollHeight;
  }catch(e){console.warn(e)}
 }
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&code&&me)refresh();});
 async function enter(c){
  code=c.trim(); const rows=await rpc("muse_chat_whoami",{p_code:code}); me=rows[0].sender;
  localStorage.setItem("museChatCode",code);$("signOut").classList.remove("hidden");
@@ -117,7 +149,7 @@ function updateMentions(){
  matches.forEach((name,i)=>{
   const b=document.createElement("button");b.type="button";b.setAttribute("role","option");
   if(i===mentionIndex)b.classList.add("active");
-  const a=document.createElement("span");a.className="mention-avatar";a.textContent=name.replace("J-","J").slice(0,2).toUpperCase();
+  const a=avatarFor(name,"mention-avatar");
   b.append(a,document.createTextNode("@"+name));
   b.addEventListener("mousedown",e=>{e.preventDefault();chooseMention(i);});
   mentionBox.append(b);
