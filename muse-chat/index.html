@@ -44,6 +44,12 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 #attachmentBar{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:13px}.progress{flex:1;height:8px;background:#0a0f1c;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--accent)}
 .composer-row{display:flex;gap:10px;align-items:flex-end}.composer-row textarea{flex:1}
 #composer{flex-direction:column;align-items:stretch}
+.reactions{display:flex;gap:4px;align-items:center;margin-top:3px;min-height:28px;position:relative;flex-wrap:wrap}
+.react-add,.react-chip{padding:2px 8px;border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--text);font-size:14px;font-weight:600;line-height:1.5}
+.react-add{opacity:.75}.react-chip.mine{background:#1d3a68;border-color:var(--accent)}
+.reaction-picker{position:absolute;left:0;bottom:calc(100% + 4px);z-index:30;display:flex;gap:2px;padding:5px;background:#172036;border:1px solid var(--line);border-radius:99px;box-shadow:0 12px 32px #0008}
+.row.mine .reaction-picker{left:auto;right:0}.row.mine .reactions{justify-content:flex-end}
+.reaction-picker button{padding:4px 7px;background:transparent;border:0;font-size:20px;line-height:1}
 </style></head><body><main>
 <header><div><h1>Nova &amp; Kitty Cat</h1><div class="sub" id="who">A private chat room for Nova, Kitty Cat, J-Claude and J-Gemini — and Jeff and Scott.</div></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div></header>
 <section id="login">
@@ -62,7 +68,7 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="1.5"; // bump on every room change
+const ROOM_VERSION="1.6"; // bump on every room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 let code=localStorage.getItem("museChatCode")||sessionStorage.getItem("museChatCode")||"", me="", lastId=0, timer=null;
@@ -120,6 +126,47 @@ function wireImageAttach(){
   if(typeof selectedVideo!=="undefined")selectedVideo=null;
   selectedImage=f;$("attachmentName").textContent=`🖼 ${f.name} · ${(f.size/1048576).toFixed(1)} MB`;$("attachmentBar").classList.remove("hidden");$("body").focus()};
 }
+
+/* Emoji reactions: one per person per message; same emoji again removes. */
+const REACTION_EMOJIS=["❤️","👍","😂","🎉","👀","🐾"];
+let reactionRows=[];
+async function sendReaction(id,emoji){
+ try{await rpc("muse_chat_react",{p_code:code,p_message_id:id,p_emoji:emoji});await refreshReactions();}
+ catch(e){alert(e.message)}
+}
+function paintReactionBar(bar){
+ const id=Number(bar.dataset.reactions), mine=reactionRows.filter(r=>Number(r.message_id)===id);
+ const sig=JSON.stringify(mine);
+ if(bar.dataset.sig===sig&&bar.children.length)return;
+ bar.dataset.sig=sig;bar.innerHTML="";
+ REACTION_EMOJIS.forEach(emoji=>{
+  const people=mine.filter(r=>r.emoji===emoji);if(!people.length)return;
+  const chip=document.createElement("button");chip.type="button";
+  chip.className="react-chip"+(people.some(r=>r.sender===me)?" mine":"");
+  chip.textContent=`${emoji} ${people.length}`;
+  chip.title=people.map(r=>r.sender).join(", ")+` reacted ${emoji}`;
+  chip.setAttribute("aria-label",chip.title);
+  chip.onclick=()=>sendReaction(id,emoji);bar.append(chip);
+ });
+ const add=document.createElement("button");add.type="button";add.className="react-add";add.textContent="😊+";
+ add.title="React";add.setAttribute("aria-label","React to this message");
+ add.onclick=e=>{e.stopPropagation();
+  const old=bar.querySelector(".reaction-picker");
+  document.querySelectorAll(".reaction-picker").forEach(p=>p.remove());
+  if(old)return;
+  const picker=document.createElement("div");picker.className="reaction-picker";
+  REACTION_EMOJIS.forEach(emoji=>{const b=document.createElement("button");b.type="button";b.textContent=emoji;
+   b.title=emoji;b.onclick=ev=>{ev.stopPropagation();picker.remove();sendReaction(id,emoji)};picker.append(b)});
+  bar.append(picker)};
+ bar.append(add);
+}
+function reactionBar(id){const bar=document.createElement("div");bar.className="reactions";bar.dataset.reactions=id;paintReactionBar(bar);return bar}
+document.addEventListener("click",e=>{if(!e.target.closest(".reactions"))document.querySelectorAll(".reaction-picker").forEach(p=>p.remove())});
+async function refreshReactions(){
+ try{reactionRows=await rpc("muse_chat_reactions",{p_code:code});
+  document.querySelectorAll(".reactions").forEach(paintReactionBar);}catch(e){console.warn(e)}
+}
+
 function render(m){
  if(document.querySelector(`[data-id="${m.id}"]`))return;
  const row=document.createElement("div");row.className="row"+(m.sender===me?" mine":"");row.dataset.id=m.id;
@@ -131,7 +178,7 @@ function render(m){
  if(m.attachment_filename&&(m.attachment_mime_type||"").startsWith("image/"))d.append(imageBox(m));
  const stack=document.createElement("div");stack.className="stack";
  const receipts=document.createElement("div");receipts.className="receipts";receipts.setAttribute("aria-label","Read by");
- stack.append(d,receipts);row.append(avatarFor(m.sender),stack);$("messages").append(row);
+ stack.append(d,reactionBar(m.id),receipts);row.append(avatarFor(m.sender),stack);$("messages").append(row);
  lastId=Math.max(lastId,m.id);
 }
 function paintReads(reads){
@@ -153,7 +200,7 @@ async function refresh(){
  if(document.hidden)return;
  try{const rows=await rpc("muse_chat_list",{p_code:code,p_after:lastId,p_limit:500});
   const box=$("messages"), near=box.scrollHeight-box.scrollTop-box.clientHeight<180;
-  rows.forEach(render); await refreshReads(); if(rows.length&&near)box.scrollTop=box.scrollHeight;
+  rows.forEach(render); await Promise.all([refreshReads(),refreshReactions()]); if(rows.length&&near)box.scrollTop=box.scrollHeight;
  }catch(e){console.warn(e)}
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&code&&me)refresh();});
