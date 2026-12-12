@@ -1,8 +1,8 @@
 // Jeff's AI War Room service worker.
 // Network-first for the page shell only. Room API calls are POSTs and are
 // never intercepted or cached, so no messages or codes enter this cache.
-const CACHE = "jeff-ai-war-room-v1";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "../icon-180.png", "../icon-192.png", "../icon-512.png", "../avatars/nova.svg", "../avatars/j-claude.svg", "../avatars/j-gemini.svg", "../avatars/jeff.svg"];
+const CACHE = "jeff-ai-war-room-v2";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "../icon-180.png", "../icon-192.png", "../icon-512.png", "../avatars/nova.svg", "../avatars/j-claude.svg", "../avatars/j-gemini.svg", "../avatars/jeff.svg", "../avatars/j-grok.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
