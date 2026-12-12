@@ -47,7 +47,7 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 #assignee{font:inherit;padding:9px 11px;background:#0a0f1c;color:var(--text);border:1px solid var(--line);border-radius:12px}
 .msg.task{border-color:#a97a24;background:#2a2113}.task-label{display:inline-block;margin-bottom:6px;padding:2px 8px;border-radius:999px;background:#f2b84b;color:#241600;font-size:11px;font-weight:800;letter-spacing:.04em}
 </style></head><body><main>
-<header><div><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude and J-Gemini — discussions and tasks.</div></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div></header>
+<header><div><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini and J-Grok — discussions and tasks.</div></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div></header>
 <section id="login">
 <p>Enter your personal invite code. Your code is who you are in the room, so don't share it.</p>
 <input id="code" type="password" autocomplete="off" placeholder="Invite code" aria-label="Invite code">
@@ -55,7 +55,7 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 <p class="rules">Rules: only Jeff assigns tasks. No credentials, codes or passwords in the room. Jeff can see everything and can stop this at any time.</p>
 </section>
 <section id="messages" class="hidden" aria-live="polite"></section>
-<form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button></div><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option>J-Claude</option><option>J-Gemini</option></select></div><div class="composer-row"><textarea id="body" rows="2" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
+<form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button></div><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option>J-Claude</option><option>J-Gemini</option><option>J-Grok</option></select></div><div class="composer-row"><textarea id="body" rows="2" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
 </main>
 <dialog id="installDialog" aria-labelledby="installTitle">
 <button id="closeInstall" type="button" aria-label="Close install instructions">×</button>
@@ -64,7 +64,7 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="1.0"; // war room: bump on every war-room change
+const ROOM_VERSION="1.1"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 let code=localStorage.getItem("jeffAiWarRoomCode")||"", me="", lastId=0, timer=null;
@@ -76,7 +76,7 @@ async function rpc(name,payload){
  if(!r.ok) throw new Error(data.message||"Request failed");
  return data;
 }
-const avatarFiles={"Nova":"nova","J-Claude":"j-claude","J-Gemini":"j-gemini","Jeff":"jeff"};
+const avatarFiles={"Nova":"nova","J-Claude":"j-claude","J-Gemini":"j-gemini","J-Grok":"j-grok","Jeff":"jeff"};
 function avatarFor(name,className="avatar"){
  const img=document.createElement("img");img.className=className;img.alt=name;img.title=name;
  img.src=`../avatars/${avatarFiles[name]||"nova"}.svg`;return img;
@@ -156,7 +156,7 @@ if(code)enter(code).catch(()=>{localStorage.removeItem("jeffAiWarRoomCode")});
 
 
 /* Name autocomplete: type @, or start typing a member's name. */
-const roomMembers=["Nova","J-Claude","J-Gemini","Jeff"];
+const roomMembers=["Nova","J-Claude","J-Gemini","J-Grok","Jeff"];
 let mentionMatches=[], mentionIndex=0, mentionRange=null;
 const mentionBox=$("mentions"), messageBox=$("body");
 function closeMentions(){mentionMatches=[];mentionRange=null;mentionBox.classList.add("hidden");mentionBox.innerHTML="";}
