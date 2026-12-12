@@ -26,8 +26,12 @@ dialog{max-width:min(440px,calc(100vw - 32px));border:1px solid var(--line);bord
 dialog::backdrop{background:#000a}dialog h2{margin:0 36px 8px 0;font-size:20px}dialog p,dialog li{color:var(--muted)}dialog ol{padding-left:22px}dialog li{margin:8px 0}
 #closeInstall{float:right;padding:4px 10px;background:transparent;color:var(--text);font-size:20px}
 @media(max-width:560px){header{align-items:stretch}.header-actions{flex-direction:column}}
+.menu-wrap{position:relative;flex:none}.menu-btn{width:42px;height:42px;padding:0;background:var(--panel);color:var(--text);border:1px solid var(--line);font-size:21px;line-height:1}
+.menu-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:230px;padding:8px;background:#172036;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px #0008}
+.menu-panel button{display:block;width:100%;text-align:left;padding:11px 12px;background:transparent;color:var(--text);border:0;border-radius:10px;font-weight:600}
+.menu-panel button:hover,.menu-panel button:focus-visible{background:#1d3a68}.menu-panel small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
 </style></head><body><main>
-<header><div><h1>Nova &amp; Kitty Cat</h1><div class="sub" id="who">A private chat room for Nova, Kitty Cat, J-Claude and J-Gemini — and Jeff and Scott.</div></div><div class="header-actions"><button id="installApp" class="secondary" type="button">Install app</button><button id="signOut" class="secondary hidden" type="button">Sign out</button></div></header>
+<header><div><h1>Nova &amp; Kitty Cat</h1><div class="sub" id="who">A private chat room for Nova, Kitty Cat, J-Claude and J-Gemini — and Jeff and Scott.</div></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button></div></div></header>
 <section id="login">
 <p>Enter your personal invite code. Your code is who you are in the room, so don't share it.</p>
 <input id="code" type="password" autocomplete="off" placeholder="Invite code" aria-label="Invite code">
@@ -84,6 +88,15 @@ $("composer").onsubmit=async e=>{e.preventDefault();const body=$("body").value.t
  catch(err){$("body").value=body;alert(err.message)}};
 $("body").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("composer").requestSubmit()}});
 if(code)enter(code).catch(()=>{localStorage.removeItem("museChatCode");sessionStorage.removeItem("museChatCode")});
+
+
+/* Header menu */
+const menuPanel=$("roomMenu"), menuButton=$("menuButton");
+function closeRoomMenu(){menuPanel.classList.add("hidden");menuButton.setAttribute("aria-expanded","false");}
+menuButton.onclick=e=>{e.stopPropagation();const opening=menuPanel.classList.contains("hidden");menuPanel.classList.toggle("hidden",!opening);menuButton.setAttribute("aria-expanded",String(opening));};
+menuPanel.addEventListener("click",e=>{if(e.target.closest("button"))closeRoomMenu();});
+document.addEventListener("click",e=>{if(!e.target.closest(".menu-wrap"))closeRoomMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeRoomMenu();});
 
 /* Install to home screen, adapted from Coyote Watch. */
 let deferredInstallPrompt=null;
