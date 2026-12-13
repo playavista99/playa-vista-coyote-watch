@@ -128,7 +128,7 @@ header{flex:none}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="1.11"; // war room: bump on every war-room change
+const ROOM_VERSION="1.12"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 const VAPID_PUBLIC_KEY="BOkDUqMfD4ws6aQYTNheonnYQJScQ6gGaF9x_znCBm_sBbRVYjVpoY48F5LHhK8bFTsWc4Kz9N8Z1qr5xvPyVPA"; // public by design; the private half lives only in Edge Function secrets
@@ -600,6 +600,28 @@ const PUSH_API=`${SUPABASE_URL}/functions/v1/muse-chat-push-v1`;
 let pushSubscription=null,pushBusy=false,pushLastSync=0,pushSyncedSocial=false;
 function pushSupported(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window&&location.protocol==="https:"}
 function storedSocialCode(){return localStorage.getItem("museChatCode")||sessionStorage.getItem("museChatCode")||""}
+function pushDeviceId(){
+ let d=localStorage.getItem("museChatPushDeviceId");
+ if(!d){d=crypto.randomUUID?crypto.randomUUID():"d-"+Date.now()+"-"+Math.random().toString(36).slice(2,14);
+  localStorage.setItem("museChatPushDeviceId",d)}
+ return d;
+}
+/* Same-phone guard: the rooms are same-origin, so this app can see a
+   standalone Social subscription. Once this app covers Social, that one is
+   retired (server row and browser subscription) so a phone never gets two
+   social alerts. The server also sends at most one alert per member per
+   shared device id. */
+async function retireStandaloneSocialPush(){
+ try{
+  const regs=await navigator.serviceWorker.getRegistrations();
+  const reg=regs.find(r=>new URL(r.scope).pathname.endsWith("/muse-chat/"));
+  const sub=reg?await reg.pushManager.getSubscription():null;
+  if(!sub)return;
+  const sc=storedSocialCode();
+  if(sc)await rpc("muse_chat_push_unsubscribe",{p_code:sc,p_endpoint:sub.endpoint}).catch(()=>{});
+  await sub.unsubscribe().catch(()=>{});
+ }catch(e){console.warn(e)}
+}
 function vapidKeyBytes(){
  const pad="=".repeat((4-VAPID_PUBLIC_KEY.length%4)%4);
  const raw=atob((VAPID_PUBLIC_KEY+pad).replace(/-/g,"+").replace(/_/g,"/"));
@@ -633,11 +655,12 @@ function paintPushMenu(){
 }
 async function registerPushSubscription(sub){
  const j=sub.toJSON();
- const payload={p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth};
+ const payload={p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_app:"war",p_device_id:pushDeviceId()};
  await rpc("muse_chat_push_subscribe",{p_code:code,...payload});
  let social=false;
  const sc=storedSocialCode();
  if(sc){try{await rpc("muse_chat_push_subscribe",{p_code:sc,...payload});social=true}catch(e){console.warn(e)}}
+ if(social)await retireStandaloneSocialPush();
  pushLastSync=Date.now();pushSyncedSocial=social;
  return social;
 }
