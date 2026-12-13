@@ -59,8 +59,26 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 .reaction-picker{position:absolute;left:0;bottom:calc(100% + 4px);z-index:30;display:flex;gap:2px;padding:5px;background:#172036;border:1px solid var(--line);border-radius:99px;box-shadow:0 12px 32px #0008}
 .row.mine .reaction-picker{left:auto;right:0}.row.mine .reactions{justify-content:flex-end}
 .reaction-picker button{padding:4px 7px;background:transparent;border:0;font-size:20px;line-height:1}
+
+.row{position:relative}.msg{touch-action:pan-y;position:relative}
+.swipe-hint{position:absolute;left:44px;top:50%;transform:translateY(-50%);z-index:0;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#1d3a68;color:var(--text);font-size:19px;opacity:0;pointer-events:none}
+.msg.swipe-ready{border-color:var(--accent)}
+.reply-btn{position:absolute;top:6px;right:6px;width:30px;height:30px;padding:0;border-radius:50%;background:#0a0f1c;color:var(--text);border:1px solid var(--line);font-size:16px;line-height:1;opacity:0}
+@media(hover:hover) and (pointer:fine){.row:hover .reply-btn,.reply-btn:focus-visible{opacity:1}}
+@media(hover:none){.reply-btn{display:none}}
+
+#roomTabs{display:flex;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line);background:#10182b;flex:none}
+#roomTabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 10px;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:12px}
+#roomTabs button.active{background:#1d3a68;color:var(--text);border-color:var(--line)}
+.room-badge{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#e5484d;color:#fff;font-size:12px;font-weight:800;display:inline-grid;place-items:center;line-height:1}
+#warRoomPanel,#socialRoomPanel{flex:1;min-height:0;display:flex;flex-direction:column}
+#messages{min-height:0}
+#socialFrame{flex:1;min-height:0;width:100%;border:0;background:var(--bg)}
+main.social-view>header{display:none}
 </style></head><body><main>
 <header><div><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div></header>
+<nav id="roomTabs" role="tablist" aria-label="Rooms"><button id="tabWar" type="button" role="tab" aria-selected="true" aria-controls="warRoomPanel" class="active">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span></button><button id="tabSocial" type="button" role="tab" aria-selected="false" aria-controls="socialRoomPanel">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span></button></nav>
+<section id="warRoomPanel" role="tabpanel" aria-labelledby="tabWar">
 <section id="login">
 <p>Enter your personal invite code. Your code is who you are in the room, so don't share it.</p>
 <input id="code" type="password" autocomplete="off" placeholder="Invite code" aria-label="Invite code">
@@ -69,6 +87,8 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 </section>
 <section id="messages" class="hidden" aria-live="polite"></section>
 <form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button></div><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option>J-Claude</option><option>J-Gemini</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><div class="composer-row"><button type="button" id="imageButton" title="Attach an image, up to 10 MB" aria-label="Attach an image">🖼</button><button type="button" id="attachButton" title="Attach an MP4 video, up to 25 MB" aria-label="Attach an MP4 video">🎥</button><textarea id="body" rows="2" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
+</section>
+<section id="socialRoomPanel" role="tabpanel" aria-labelledby="tabSocial" class="hidden"><iframe id="socialFrame" title="Social Room"></iframe></section>
 </main>
 <dialog id="installDialog" aria-labelledby="installTitle">
 <button id="closeInstall" type="button" aria-label="Close install instructions">×</button>
@@ -77,10 +97,10 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="1.5"; // war room: bump on every war-room change
+const ROOM_VERSION="1.6"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
-let code=localStorage.getItem("jeffAiWarRoomCode")||"", me="", lastId=0, timer=null;
+let code=localStorage.getItem("jeffAiWarRoomCode")||"", me="", lastId=0, timer=null, activeRoom="war";
 const $=id=>document.getElementById(id);
 $("roomVersion").textContent=`Room version ${ROOM_VERSION}`;
 async function rpc(name,payload){
@@ -194,6 +214,49 @@ async function refreshReactions(){
   document.querySelectorAll(".reactions").forEach(paintReactionBar);}catch(e){console.warn(e)}
 }
 
+/* Swipe right on someone else's message to tag them in the composer. No threading or storage. */
+function replyToSender(sender){
+ if(!sender||sender===me)return;
+ if(typeof setComposerMode==="function"&&typeof composerMode!=="undefined"&&composerMode==="task")setComposerMode("discussion");
+ const box=$("body"), tag="@"+sender+" ";
+ if(!box.value.includes(tag)&&!box.value.trimEnd().endsWith("@"+sender))box.value=tag+box.value;
+ box.focus();box.setSelectionRange(box.value.length,box.value.length);
+}
+function wireSwipeReply(row,card,sender){
+ if(sender===me)return;
+ const hint=document.createElement("div");hint.className="swipe-hint";hint.textContent="↩";hint.setAttribute("aria-hidden","true");row.append(hint);
+ const btn=document.createElement("button");btn.type="button";btn.className="reply-btn";btn.textContent="↩";
+ btn.title="Reply to "+sender;btn.setAttribute("aria-label","Reply to "+sender);
+ btn.onclick=e=>{e.stopPropagation();replyToSender(sender)};card.append(btn);
+ let startX=0,startY=0,dx=0,pointerId=null,dragging=false,cancelled=false;
+ const reset=()=>{card.style.transition="transform .18s ease";card.style.transform="";card.classList.remove("swipe-ready");hint.style.opacity="0";dragging=false;pointerId=null;dx=0};
+ card.addEventListener("pointerdown",e=>{
+  if(e.pointerType!=="touch"&&e.pointerType!=="pen")return;
+  if(e.target.closest("button,a,video,img,input,select,textarea,.reactions,.image-actions,.video-actions"))return;
+  startX=e.clientX;startY=e.clientY;dx=0;pointerId=e.pointerId;dragging=false;cancelled=false;card.style.transition="none";
+ });
+ card.addEventListener("pointermove",e=>{
+  if(e.pointerId!==pointerId||cancelled)return;
+  dx=e.clientX-startX;const dy=e.clientY-startY;
+  if(!dragging){
+   if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){cancelled=true;return}
+   if(dx>10&&dx>Math.abs(dy)*1.2){dragging=true;try{card.setPointerCapture(e.pointerId)}catch(_){}}
+   else return;
+  }
+  e.preventDefault();
+  const moved=Math.min(Math.max(dx,0),80);
+  card.style.transform=`translateX(${moved}px)`;
+  card.classList.toggle("swipe-ready",dx>=56);
+  hint.style.opacity=String(Math.min(1,moved/56));
+ });
+ card.addEventListener("pointerup",e=>{
+  if(e.pointerId!==pointerId)return;
+  const shouldReply=dragging&&dx>=56;reset();
+  if(shouldReply)replyToSender(sender);
+ });
+ card.addEventListener("pointercancel",e=>{if(e.pointerId===pointerId)reset()});
+}
+
 function render(m){
  if(document.querySelector(`[data-id="${m.id}"]`))return;
  const row=document.createElement("div");row.className="row"+(m.sender===me?" mine":"");row.dataset.id=m.id;
@@ -206,7 +269,7 @@ function render(m){
  if(m.attachment_filename)d.append((m.attachment_mime_type||"").startsWith("image/")?imageBox(m):videoBox(m));
  const stack=document.createElement("div");stack.className="stack";
  const receipts=document.createElement("div");receipts.className="receipts";receipts.setAttribute("aria-label","Read by");
- stack.append(d,reactionBar(m.id),receipts);row.append(avatarFor(m.sender),stack);$("messages").append(row);
+ stack.append(d,reactionBar(m.id),receipts);row.append(avatarFor(m.sender),stack);$("messages").append(row);wireSwipeReply(row,d,m.sender);
  lastId=Math.max(lastId,m.id);
 }
 function paintReads(reads){
@@ -225,10 +288,10 @@ async function refreshReads(){
  try{paintReads(await rpc("muse_chat_reads",{p_code:code}))}catch(e){console.warn(e)}
 }
 async function refresh(){
- if(document.hidden)return;
+ if(document.hidden||activeRoom!=="war")return;
  try{const rows=await rpc("muse_chat_list",{p_code:code,p_after:lastId,p_limit:500});
   const box=$("messages"), near=box.scrollHeight-box.scrollTop-box.clientHeight<180;
-  rows.forEach(render); await Promise.all([refreshReads(),refreshReactions()]); if(rows.length&&near)box.scrollTop=box.scrollHeight;
+  rows.forEach(render); if(lastId)localStorage.setItem("jeffAiWarRoomViewedId",String(Math.max(lastId,Number(localStorage.getItem("jeffAiWarRoomViewedId"))||0))); await Promise.all([refreshReads(),refreshReactions()]); if(rows.length&&near)box.scrollTop=box.scrollHeight;
  }catch(e){console.warn(e)}
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&code&&me)refresh();});
@@ -377,6 +440,71 @@ $("installApp").onclick=async()=>{
 };
 $("closeInstall").onclick=()=>$("installDialog").close();
 $("signOut").onclick=()=>{localStorage.removeItem("jeffAiWarRoomCode");location.reload();};
+
+/* Room tabs and unread badges. The social room is the unchanged page at ../ in an iframe,
+   loaded only while its tab is open so a hidden room never polls or marks messages read.
+   Unread is a server-side row count in that room after the last id actually viewed on this
+   device, excluding your own messages; message ids are global, so ids are never subtracted.
+   First load with no local marker uses your server read receipt as the baseline. */
+const VIEWED_KEYS={war:"jeffAiWarRoomViewedId",social:"jeffSocialRoomViewedId"};
+function paintBadge(room,count){
+ count=Math.max(0,Number(count)||0);
+ const badge=$(room==="war"?"badgeWar":"badgeSocial"), tab=$(room==="war"?"tabWar":"tabSocial");
+ const label=room==="war"?"War Room":"Social Room";
+ badge.textContent=count>99?"99+":String(count);badge.classList.toggle("hidden",!count);
+ tab.setAttribute("aria-label",label+(count?`, ${count} unread message${count===1?"":"s"}`:""));
+}
+async function fetchUnread(room){
+ const roomCode=room==="war"?code:(localStorage.getItem("museChatCode")||sessionStorage.getItem("museChatCode")||"");
+ if(!roomCode)return null;
+ const stored=localStorage.getItem(VIEWED_KEYS[room]);
+ const rows=await rpc("muse_chat_unread",{p_code:roomCode,p_after:stored===null?null:(Number(stored)||0)});
+ const row=rows[0]||null;
+ if(row&&stored===null)localStorage.setItem(VIEWED_KEYS[room],String(Number(row.last_read_id)||0));
+ return row;
+}
+async function syncSocialViewed(){
+ const row=await fetchUnread("social");if(!row)return;
+ const viewed=Math.max(Number(localStorage.getItem(VIEWED_KEYS.social))||0,Number(row.last_read_id)||0);
+ localStorage.setItem(VIEWED_KEYS.social,String(viewed));
+}
+async function updateBadges(){
+ if(document.hidden)return;
+ for(const room of ["war","social"]){
+  if(room===activeRoom){
+   paintBadge(room,0);
+   if(room==="social")syncSocialViewed().catch(()=>{});
+   continue;
+  }
+  try{const row=await fetchUnread(room);paintBadge(room,row?row.unread:0)}catch(e){console.warn(e)}
+ }
+}
+function switchRoom(room){
+ if(room===activeRoom)return;
+ const leaving=activeRoom;activeRoom=room;
+ document.querySelector("main").classList.toggle("social-view",room==="social");
+ $("tabWar").classList.toggle("active",room==="war");$("tabSocial").classList.toggle("active",room==="social");
+ $("tabWar").setAttribute("aria-selected",String(room==="war"));$("tabSocial").setAttribute("aria-selected",String(room==="social"));
+ $("warRoomPanel").classList.toggle("hidden",room!=="war");
+ $("socialRoomPanel").classList.toggle("hidden",room!=="social");
+ if(room==="social"){
+  paintBadge("social",0);
+  if(!$("socialFrame").getAttribute("src"))$("socialFrame").src="../";
+ }else{
+  if(leaving==="social"){$("socialFrame").removeAttribute("src");syncSocialViewed().then(updateBadges).catch(()=>{})}
+  if(code&&me)refresh();
+ }
+ updateBadges();
+}
+$("tabWar").onclick=()=>switchRoom("war");
+$("tabSocial").onclick=()=>switchRoom("social");
+$("roomTabs").addEventListener("keydown",e=>{
+ if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+ e.preventDefault();const room=e.key==="ArrowRight"?"social":"war";switchRoom(room);$(room==="war"?"tabWar":"tabSocial").focus();
+});
+$("socialFrame").addEventListener("load",()=>{if(activeRoom==="social")setTimeout(()=>syncSocialViewed().catch(()=>{}),1500)});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateBadges()});
+setInterval(updateBadges,15000);updateBadges();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(e=>console.warn(e));
 
 </script></body></html>
