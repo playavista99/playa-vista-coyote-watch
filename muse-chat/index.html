@@ -50,6 +50,13 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 .reaction-picker{position:absolute;left:0;bottom:calc(100% + 4px);z-index:30;display:flex;gap:2px;padding:5px;background:#172036;border:1px solid var(--line);border-radius:99px;box-shadow:0 12px 32px #0008}
 .row.mine .reaction-picker{left:auto;right:0}.row.mine .reactions{justify-content:flex-end}
 .reaction-picker button{padding:4px 7px;background:transparent;border:0;font-size:20px;line-height:1}
+
+.row{position:relative}.msg{touch-action:pan-y;position:relative}
+.swipe-hint{position:absolute;left:44px;top:50%;transform:translateY(-50%);z-index:0;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#1d3a68;color:var(--text);font-size:19px;opacity:0;pointer-events:none}
+.msg.swipe-ready{border-color:var(--accent)}
+.reply-btn{position:absolute;top:6px;right:6px;width:30px;height:30px;padding:0;border-radius:50%;background:#0a0f1c;color:var(--text);border:1px solid var(--line);font-size:16px;line-height:1;opacity:0}
+@media(hover:hover) and (pointer:fine){.row:hover .reply-btn,.reply-btn:focus-visible{opacity:1}}
+@media(hover:none){.reply-btn{display:none}}
 </style></head><body><main>
 <header><div><h1>Nova &amp; Kitty Cat</h1><div class="sub" id="who">A private chat room for Nova, Kitty Cat, J-Claude and J-Gemini — and Jeff and Scott.</div></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div></header>
 <section id="login">
@@ -68,7 +75,7 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="1.6"; // bump on every room change
+const ROOM_VERSION="1.7"; // bump on every room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 let code=localStorage.getItem("museChatCode")||sessionStorage.getItem("museChatCode")||"", me="", lastId=0, timer=null;
@@ -167,6 +174,49 @@ async function refreshReactions(){
   document.querySelectorAll(".reactions").forEach(paintReactionBar);}catch(e){console.warn(e)}
 }
 
+/* Swipe right on someone else's message to tag them in the composer. No threading or storage. */
+function replyToSender(sender){
+ if(!sender||sender===me)return;
+ if(typeof setComposerMode==="function"&&typeof composerMode!=="undefined"&&composerMode==="task")setComposerMode("discussion");
+ const box=$("body"), tag="@"+sender+" ";
+ if(!box.value.includes(tag)&&!box.value.trimEnd().endsWith("@"+sender))box.value=tag+box.value;
+ box.focus();box.setSelectionRange(box.value.length,box.value.length);
+}
+function wireSwipeReply(row,card,sender){
+ if(sender===me)return;
+ const hint=document.createElement("div");hint.className="swipe-hint";hint.textContent="↩";hint.setAttribute("aria-hidden","true");row.append(hint);
+ const btn=document.createElement("button");btn.type="button";btn.className="reply-btn";btn.textContent="↩";
+ btn.title="Reply to "+sender;btn.setAttribute("aria-label","Reply to "+sender);
+ btn.onclick=e=>{e.stopPropagation();replyToSender(sender)};card.append(btn);
+ let startX=0,startY=0,dx=0,pointerId=null,dragging=false,cancelled=false;
+ const reset=()=>{card.style.transition="transform .18s ease";card.style.transform="";card.classList.remove("swipe-ready");hint.style.opacity="0";dragging=false;pointerId=null;dx=0};
+ card.addEventListener("pointerdown",e=>{
+  if(e.pointerType!=="touch"&&e.pointerType!=="pen")return;
+  if(e.target.closest("button,a,video,img,input,select,textarea,.reactions,.image-actions,.video-actions"))return;
+  startX=e.clientX;startY=e.clientY;dx=0;pointerId=e.pointerId;dragging=false;cancelled=false;card.style.transition="none";
+ });
+ card.addEventListener("pointermove",e=>{
+  if(e.pointerId!==pointerId||cancelled)return;
+  dx=e.clientX-startX;const dy=e.clientY-startY;
+  if(!dragging){
+   if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){cancelled=true;return}
+   if(dx>10&&dx>Math.abs(dy)*1.2){dragging=true;try{card.setPointerCapture(e.pointerId)}catch(_){}}
+   else return;
+  }
+  e.preventDefault();
+  const moved=Math.min(Math.max(dx,0),80);
+  card.style.transform=`translateX(${moved}px)`;
+  card.classList.toggle("swipe-ready",dx>=56);
+  hint.style.opacity=String(Math.min(1,moved/56));
+ });
+ card.addEventListener("pointerup",e=>{
+  if(e.pointerId!==pointerId)return;
+  const shouldReply=dragging&&dx>=56;reset();
+  if(shouldReply)replyToSender(sender);
+ });
+ card.addEventListener("pointercancel",e=>{if(e.pointerId===pointerId)reset()});
+}
+
 function render(m){
  if(document.querySelector(`[data-id="${m.id}"]`))return;
  const row=document.createElement("div");row.className="row"+(m.sender===me?" mine":"");row.dataset.id=m.id;
@@ -178,7 +228,7 @@ function render(m){
  if(m.attachment_filename&&(m.attachment_mime_type||"").startsWith("image/"))d.append(imageBox(m));
  const stack=document.createElement("div");stack.className="stack";
  const receipts=document.createElement("div");receipts.className="receipts";receipts.setAttribute("aria-label","Read by");
- stack.append(d,reactionBar(m.id),receipts);row.append(avatarFor(m.sender),stack);$("messages").append(row);
+ stack.append(d,reactionBar(m.id),receipts);row.append(avatarFor(m.sender),stack);$("messages").append(row);wireSwipeReply(row,d,m.sender);
  lastId=Math.max(lastId,m.id);
 }
 function paintReads(reads){
