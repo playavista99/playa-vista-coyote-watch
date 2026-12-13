@@ -96,6 +96,17 @@ main.social-view #warTitle{display:none}
 .file-box{margin-top:9px;display:flex;gap:10px;align-items:center;background:#0a0f1c;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .file-icon{font-size:24px;flex:none}.file-meta{flex:1;min-width:0}.file-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .file-meta small{color:var(--muted)}
+
+/* App shell: the document itself never scrolls, in either tab. Only the
+   message lists scroll, so touch-scrolling the social iframe (or its
+   composer autofocus) cannot chain to this page and drag the pinned
+   tab header off the top. */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+main{height:100dvh;max-height:100dvh;overflow:hidden}
+header{flex:none}
+#warRoomPanel,#socialRoomPanel{flex:1 1 auto;min-height:0;overflow:hidden}
+#messages{min-height:0;overscroll-behavior:contain}
+#socialFrame{display:block;flex:1 1 auto;min-height:0;height:100%;overflow:hidden}
 </style></head><body><main>
 <header><nav id="roomTabs" role="tablist" aria-label="Rooms"><button id="tabWar" type="button" role="tab" aria-selected="true" aria-controls="warRoomPanel" class="active">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span></button><button id="tabSocial" type="button" role="tab" aria-selected="false" aria-controls="socialRoomPanel">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span></button></nav><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div></header>
 <section id="warRoomPanel" role="tabpanel" aria-labelledby="tabWar">
@@ -117,7 +128,7 @@ main.social-view #warTitle{display:none}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="1.9"; // war room: bump on every war-room change
+const ROOM_VERSION="1.10"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 let code=localStorage.getItem("jeffAiWarRoomCode")||"", me="", lastId=0, timer=null, activeRoom="war";
@@ -358,7 +369,7 @@ async function enter(c){
  $("who").textContent=`You're in as ${me}. Only Jeff assigns tasks — no credentials in the room.`;
  $("login").classList.add("hidden");$("messages").classList.remove("hidden");$("composer").style.display="flex";
  await refresh();$("messages").scrollTop=$("messages").scrollHeight;
- clearInterval(timer);timer=setInterval(refresh,5000);$("body").focus();
+ clearInterval(timer);timer=setInterval(refresh,5000);$("body").focus({preventScroll:true});
 }
 $("join").onclick=async()=>{$("status").textContent="Checking…";try{await enter($("code").value)}catch(e){$("status").textContent="That code didn't work."}};
 $("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("join").click()});
@@ -543,7 +554,7 @@ async function updateBadges(){
 }
 function switchRoom(room){
  if(room===activeRoom)return;
- const leaving=activeRoom;activeRoom=room;
+ const leaving=activeRoom;activeRoom=room;window.scrollTo(0,0);
  document.querySelector("main").classList.toggle("social-view",room==="social");
  $("tabWar").classList.toggle("active",room==="war");$("tabSocial").classList.toggle("active",room==="social");
  $("tabWar").setAttribute("aria-selected",String(room==="war"));$("tabSocial").setAttribute("aria-selected",String(room==="social"));
