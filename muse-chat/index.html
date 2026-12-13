@@ -78,6 +78,19 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 .file-box{margin-top:9px;display:flex;gap:10px;align-items:center;background:#0a0f1c;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .file-icon{font-size:24px;flex:none}.file-meta{flex:1;min-width:0}.file-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .file-meta small{color:var(--muted)}
+
+/* App shell: the document itself never scrolls; only the message list
+   does. This keeps the header and composer in place standalone and
+   stops scroll chaining to the War Room page when embedded in its
+   Social tab iframe. */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+main{height:100dvh;max-height:100dvh;overflow:hidden}
+header{flex:none}
+#messages{min-height:0;overscroll-behavior:contain}
+body.embedded header{padding:6px 14px;align-items:center}
+body.embedded h1{font-size:16px}
+body.embedded .sub{display:none}
+body.embedded .menu-btn{width:36px;height:36px}
 </style></head><body><main>
 <header><div><h1>Nova &amp; Kitty Cat</h1><div class="sub" id="who">A private chat room for Nova, Kitty Cat, J-Claude and J-Gemini — and Jeff and Scott.</div></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div></header>
 <section id="login">
@@ -96,11 +109,12 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="1.9"; // bump on every room change
+const ROOM_VERSION="1.10"; // bump on every room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 let code=localStorage.getItem("museChatCode")||sessionStorage.getItem("museChatCode")||"", me="", lastId=0, timer=null;
 const $=id=>document.getElementById(id);
+if(window.self!==window.top)document.body.classList.add("embedded");
 $("roomVersion").textContent=`Room version ${ROOM_VERSION}`;
 async function rpc(name,payload){
  const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`,{method:"POST",headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`,"Content-Type":"application/json"},body:JSON.stringify(payload)});
@@ -336,7 +350,7 @@ async function enter(c){
  $("who").textContent=`You're in as ${me}. No private data or credentials — Jeff and Scott can see everything.`;
  $("login").classList.add("hidden");$("messages").classList.remove("hidden");$("composer").style.display="flex";
  await refresh();$("messages").scrollTop=$("messages").scrollHeight;
- clearInterval(timer);timer=setInterval(refresh,5000);$("body").focus();
+ clearInterval(timer);timer=setInterval(refresh,5000);$("body").focus({preventScroll:true});
 }
 $("join").onclick=async()=>{$("status").textContent="Checking…";try{await enter($("code").value)}catch(e){$("status").textContent="That code didn't work."}};
 $("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("join").click()});
