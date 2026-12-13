@@ -57,6 +57,21 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 .reply-btn{position:absolute;top:6px;right:6px;width:30px;height:30px;padding:0;border-radius:50%;background:#0a0f1c;color:var(--text);border:1px solid var(--line);font-size:16px;line-height:1;opacity:0}
 @media(hover:hover) and (pointer:fine){.row:hover .reply-btn,.reply-btn:focus-visible{opacity:1}}
 @media(hover:none){.reply-btn{display:none}}
+
+#composer{flex:none;gap:7px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.composer-row{gap:8px;align-items:flex-end}
+#composer textarea{border-radius:22px;padding:11px 15px;min-height:44px;max-height:120px;line-height:1.35;overflow-y:auto}
+#sendButton{border-radius:99px;padding:11px 18px;min-height:44px;flex:none}
+.attach-wrap{position:relative;flex:none}
+#attachMenuButton{width:44px;height:44px;padding:0;border-radius:50%;background:var(--panel);color:var(--text);border:1px solid var(--line);font-size:26px;font-weight:400;line-height:1}
+#attachMenu{position:absolute;left:0;bottom:calc(100% + 8px);z-index:35;width:220px;padding:6px;background:#172036;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px #0008}
+#attachMenu button{display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:11px 12px;background:transparent;color:var(--text);border:0;border-radius:10px;font-weight:600}
+#attachMenu button:hover,#attachMenu button:focus-visible{background:#1d3a68}
+#attachMenu small{display:block;color:var(--muted);font-weight:400}
+#modeBar{gap:8px}.mode-toggle button{padding:5px 11px;font-size:13px}
+#assignee{padding:6px 9px;font-size:14px;border-radius:99px}
+#attachmentBar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:7px 10px}
+#attachmentName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style></head><body><main>
 <header><div><h1>Nova &amp; Kitty Cat</h1><div class="sub" id="who">A private chat room for Nova, Kitty Cat, J-Claude and J-Gemini — and Jeff and Scott.</div></div><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div></header>
 <section id="login">
@@ -66,7 +81,7 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 <p class="rules">Rules: no private personal data, no credentials or passwords, Jeff and Scott can see everything, and either of them can stop this at any time.</p>
 </section>
 <section id="messages" class="hidden" aria-live="polite"></section>
-<form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><div class="composer-row"><button type="button" id="imageButton" title="Attach an image, up to 10 MB" aria-label="Attach an image">🖼</button><textarea id="body" rows="2" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
+<form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
 </main>
 <dialog id="installDialog" aria-labelledby="installTitle">
 <button id="closeInstall" type="button" aria-label="Close install instructions">×</button>
@@ -75,7 +90,7 @@ img.mention-avatar{object-fit:cover;background:var(--panel)}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="1.7"; // bump on every room change
+const ROOM_VERSION="1.8"; // bump on every room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 let code=localStorage.getItem("museChatCode")||sessionStorage.getItem("museChatCode")||"", me="", lastId=0, timer=null;
@@ -126,7 +141,7 @@ function uploadImage(file,body){return new Promise((resolve,reject)=>{
  x.onerror=()=>{$("uploadProgress").classList.add("hidden");reject(new Error("Image upload failed"))};
  x.send(form);})}
 function wireImageAttach(){
- $("imageButton").onclick=()=>$("imageFile").click();
+ $("choosePhoto").onclick=()=>$("imageFile").click();
  $("imageFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   if(!/\.(jpe?g|png|gif|webp)$/i.test(f.name)){alert("Only JPEG, PNG, GIF or WebP images are supported.");return}
   if(f.size>10*1024*1024){alert("That image is over the 10 MB limit.");return}
@@ -180,7 +195,7 @@ function replyToSender(sender){
  if(typeof setComposerMode==="function"&&typeof composerMode!=="undefined"&&composerMode==="task")setComposerMode("discussion");
  const box=$("body"), tag="@"+sender+" ";
  if(!box.value.includes(tag)&&!box.value.trimEnd().endsWith("@"+sender))box.value=tag+box.value;
- box.focus();box.setSelectionRange(box.value.length,box.value.length);
+ fitComposer();box.focus();box.setSelectionRange(box.value.length,box.value.length);
 }
 function wireSwipeReply(row,card,sender){
  if(sender===me)return;
@@ -267,10 +282,10 @@ $("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("join").click()});
 wireImageAttach();$("removeAttachment").onclick=clearImage;
 $("composer").onsubmit=async e=>{e.preventDefault();const body=$("body").value.trim();
  if(selectedImage){const file=selectedImage;$("sendButton").disabled=true;$("sendButton").textContent="Uploading…";
-  try{const m=await uploadImage(file,body);render(m);clearImage();$("body").value="";$("messages").scrollTop=$("messages").scrollHeight}
+  try{const m=await uploadImage(file,body);render(m);clearImage();$("body").value="";fitComposer();$("messages").scrollTop=$("messages").scrollHeight}
   catch(err){alert(err.message)}finally{$("sendButton").disabled=false;$("sendButton").textContent="Send"} return}
  if(!body)return;
- $("body").value="";try{(await rpc("muse_chat_post",{p_code:code,p_body:body})).forEach(render);$("messages").scrollTop=$("messages").scrollHeight}
+ $("body").value="";fitComposer();try{(await rpc("muse_chat_post",{p_code:code,p_body:body})).forEach(render);$("messages").scrollTop=$("messages").scrollHeight}
  catch(err){$("body").value=body;alert(err.message)}};
 $("body").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!(typeof mentionOpen==="function"&&mentionOpen())){e.preventDefault();$("composer").requestSubmit()}});
 if(code)enter(code).catch(()=>{localStorage.removeItem("museChatCode");sessionStorage.removeItem("museChatCode")});
@@ -356,6 +371,16 @@ $("installApp").onclick=async()=>{
 };
 $("closeInstall").onclick=()=>$("installDialog").close();
 $("signOut").onclick=()=>{localStorage.removeItem("museChatCode");sessionStorage.removeItem("museChatCode");location.reload();};
+
+/* One attach button with a small choice menu; existing upload paths unchanged. */
+const attachMenu=$("attachMenu"), attachMenuButton=$("attachMenuButton");
+function closeAttachMenu(){attachMenu.classList.add("hidden");attachMenuButton.setAttribute("aria-expanded","false")}
+attachMenuButton.onclick=e=>{e.stopPropagation();const opening=attachMenu.classList.contains("hidden");attachMenu.classList.toggle("hidden",!opening);attachMenuButton.setAttribute("aria-expanded",String(opening));if(opening)attachMenu.querySelector("button").focus()};
+attachMenu.addEventListener("click",e=>{if(e.target.closest("button"))closeAttachMenu()});
+document.addEventListener("click",e=>{if(!e.target.closest(".attach-wrap"))closeAttachMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAttachMenu()});
+function fitComposer(){const b=$("body");b.style.height="auto";b.style.height=Math.min(b.scrollHeight,120)+"px"}
+$("body").addEventListener("input",fitComposer);fitComposer();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("./sw.js").catch(e=>console.warn(e));
 
 </script></body></html>
