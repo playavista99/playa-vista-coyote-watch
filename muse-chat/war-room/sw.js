@@ -1,7 +1,7 @@
 // Jeff's AI War Room service worker.
 // Network-first for the page shell only. Room API and video calls are cross-origin POSTs and are
 // never intercepted or cached, so no messages or codes enter this cache.
-const CACHE = "jeff-ai-war-room-v11";
+const CACHE = "jeff-ai-war-room-v12";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "../icon-180.png", "../icon-192.png", "../icon-512.png", "../avatars/nova.svg", "../avatars/j-claude.svg", "../avatars/j-gemini.svg", "../avatars/jeff.svg", "../avatars/j-grok.svg", "../avatars/j-manus.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
@@ -17,4 +17,34 @@ self.addEventListener("fetch", event => {
     caches.open(CACHE).then(cache => cache.put(request, copy));
     return response;
   }).catch(() => caches.match(request, {ignoreSearch:true})));
+});
+
+/* Web Push: one notification per room (tag), latest message wins. Tapping
+   focuses the app on the right tab, or cold-starts it there. */
+self.addEventListener("push", event => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch {}
+  const room = data.room === "social" ? "social" : "war";
+  event.waitUntil(self.registration.showNotification(data.title || "Chat room", {
+    body: data.body || "New message",
+    icon: "../icon-192.png",
+    badge: "../icon-192.png",
+    tag: data.tag || `muse-chat-${room}`,
+    renotify: true,
+    timestamp: Date.now(),
+    data: {room, messageId: data.messageId || null},
+  }));
+});
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const room = event.notification.data && event.notification.data.room === "social" ? "social" : "war";
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({type: "window", includeUncontrolled: true});
+    const app = windows.find(c => new URL(c.url).pathname.includes("/muse-chat/war-room"));
+    if (app) {
+      app.postMessage({type: "muse-chat-open-room", room});
+      return app.focus();
+    }
+    return self.clients.openWindow(`./?room=${room}`);
+  })());
 });
