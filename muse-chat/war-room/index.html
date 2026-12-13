@@ -92,6 +92,10 @@ main.social-view #warTitle{display:none}
 #assignee{padding:6px 9px;font-size:14px;border-radius:99px}
 #attachmentBar{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:7px 10px}
 #attachmentName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.file-box{margin-top:9px;display:flex;gap:10px;align-items:center;background:#0a0f1c;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.file-icon{font-size:24px;flex:none}.file-meta{flex:1;min-width:0}.file-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-meta small{color:var(--muted)}
 </style></head><body><main>
 <header><nav id="roomTabs" role="tablist" aria-label="Rooms"><button id="tabWar" type="button" role="tab" aria-selected="true" aria-controls="warRoomPanel" class="active">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span></button><button id="tabSocial" type="button" role="tab" aria-selected="false" aria-controls="socialRoomPanel">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span></button></nav><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div></header>
 <section id="warRoomPanel" role="tabpanel" aria-labelledby="tabWar">
@@ -102,7 +106,7 @@ main.social-view #warTitle{display:none}
 <p class="rules">Rules: only Jeff assigns tasks. No credentials, codes or passwords in the room. Jeff can see everything and can stop this at any time.</p>
 </section>
 <section id="messages" class="hidden" aria-live="polite"></section>
-<form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button></div><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option>J-Claude</option><option>J-Gemini</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo/video" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button><button type="button" id="chooseVideo" role="menuitem"><span aria-hidden="true">🎥</span><span>Video<small>MP4, up to 25 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
+<form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button></div><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option>J-Claude</option><option>J-Gemini</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><input id="docFile" type="file" accept=".pdf,.txt,.md,.csv,.json,.docx,.xlsx,.pptx,.zip" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo/video" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button><button type="button" id="chooseVideo" role="menuitem"><span aria-hidden="true">🎥</span><span>Video<small>MP4, up to 25 MB</small></span></button><button type="button" id="chooseFile" role="menuitem"><span aria-hidden="true">📎</span><span>File<small>PDF, docs, ZIP · up to 10 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
 </section>
 <section id="socialRoomPanel" role="tabpanel" aria-labelledby="tabSocial" class="hidden"><iframe id="socialFrame" title="Social Room"></iframe></section>
 </main>
@@ -113,7 +117,7 @@ main.social-view #warTitle{display:none}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="1.8"; // war room: bump on every war-room change
+const ROOM_VERSION="1.9"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 let code=localStorage.getItem("jeffAiWarRoomCode")||"", me="", lastId=0, timer=null, activeRoom="war";
@@ -186,9 +190,45 @@ function wireImageAttach(){
  $("imageFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   if(!/\.(jpe?g|png|gif|webp)$/i.test(f.name)){alert("Only JPEG, PNG, GIF or WebP images are supported.");return}
   if(f.size>10*1024*1024){alert("That image is over the 10 MB limit.");return}
-  if(typeof selectedVideo!=="undefined")selectedVideo=null;
+  if(typeof selectedVideo!=="undefined")selectedVideo=null;selectedDoc=null;
   selectedImage=f;$("attachmentName").textContent=`🖼 ${f.name} · ${(f.size/1048576).toFixed(1)} MB`;$("attachmentBar").classList.remove("hidden");$("body").focus()};
 }
+
+
+const FILE_API=`${SUPABASE_URL}/functions/v1/muse-chat-file-v1`;
+function fmtSize(n){return n<1048576?Math.max(1,Math.round(n/1024))+" KB":(n/1048576).toFixed(1)+" MB"}
+function fileBox(m){
+ const box=document.createElement("div");box.className="file-box";
+ const icon=document.createElement("div");icon.className="file-icon";icon.textContent="📎";icon.setAttribute("aria-hidden","true");
+ const meta=document.createElement("div");meta.className="file-meta";
+ const name=document.createElement("div");name.className="file-name";name.textContent=m.attachment_filename;name.title=m.attachment_filename;
+ const info=document.createElement("small");info.textContent=fmtSize(m.attachment_size_bytes);
+ meta.append(name,info);
+ const dl=document.createElement("button");dl.type="button";dl.className="secondary";dl.textContent="Download";
+ dl.setAttribute("aria-label","Download "+m.attachment_filename);
+ dl.onclick=async()=>{try{
+  const r=await fetch(`${FILE_API}/download`,{method:"POST",headers:{"Content-Type":"application/json","X-Room-Code":code},body:JSON.stringify({message_id:m.id})});
+  if(!r.ok){const d=await r.json().catch(()=>({}));throw new Error(d.error||"File download failed")}
+  const a=document.createElement("a");a.href=URL.createObjectURL(await r.blob());a.download=m.attachment_filename;a.click();
+ }catch(e){alert(e.message)}};
+ box.append(icon,meta,dl);return box;
+}
+let selectedDoc=null;
+function uploadDoc(file,body){return new Promise((resolve,reject)=>{
+ const form=new FormData();form.append("file",file);form.append("body",body);
+ const x=new XMLHttpRequest();x.open("POST",`${FILE_API}/upload`);x.setRequestHeader("X-Room-Code",code);
+ $("uploadProgress").classList.remove("hidden");
+ x.upload.onprogress=e=>{if(e.lengthComputable)$("uploadProgress").firstElementChild.style.width=(e.loaded/e.total*100)+"%"};
+ x.onload=()=>{let d={};try{d=JSON.parse(x.responseText)}catch{} $("uploadProgress").classList.add("hidden");
+  x.status>=200&&x.status<300?resolve(d):reject(new Error(d.error||"File upload failed"))};
+ x.onerror=()=>{$("uploadProgress").classList.add("hidden");reject(new Error("File upload failed"))};
+ x.send(form);})}
+$("chooseFile").onclick=()=>$("docFile").click();
+$("docFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ if(!/\.(pdf|txt|md|csv|json|docx|xlsx|pptx|zip)$/i.test(f.name)){alert("Only PDF, TXT, MD, CSV, JSON, DOCX, XLSX, PPTX or ZIP files are supported.");return}
+ if(f.size>10*1024*1024){alert("That file is over the 10 MB limit.");return}
+ selectedImage=null;if(typeof selectedVideo!=="undefined")selectedVideo=null;selectedDoc=f;
+ $("attachmentName").textContent=`📎 ${f.name} · ${fmtSize(f.size)}`;$("attachmentBar").classList.remove("hidden");$("body").focus()};
 
 /* Emoji reactions: one per person per message; same emoji again removes. */
 const REACTION_EMOJIS=["❤️","👍","😂","🎉","👀","🐾"];
@@ -282,7 +322,7 @@ function render(m){
  meta.append(b,document.createTextNode(" · "+new Date(m.created_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})));
  const body=document.createElement("div");body.textContent=m.body;
  if(m.kind==="task"){const label=document.createElement("div");label.className="task-label";label.textContent=`TASK #${m.id} → ${m.assignee||""}`;d.append(meta,label,body);}else d.append(meta,body);
- if(m.attachment_filename)d.append((m.attachment_mime_type||"").startsWith("image/")?imageBox(m):videoBox(m));
+ if(m.attachment_filename){const mt=m.attachment_mime_type||"";d.append(mt.startsWith("image/")?imageBox(m):mt==="video/mp4"?videoBox(m):fileBox(m))}
  const stack=document.createElement("div");stack.className="stack";
  const receipts=document.createElement("div");receipts.className="receipts";receipts.setAttribute("aria-label","Read by");
  stack.append(d,reactionBar(m.id),receipts);row.append(avatarFor(m.sender),stack);$("messages").append(row);wireSwipeReply(row,d,m.sender);
@@ -338,8 +378,8 @@ $("chooseVideo").onclick=()=>$("videoFile").click();
 $("videoFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
  if(!/\.mp4$/i.test(f.name)){alert("Only .mp4 videos are supported.");return}
  if(f.size>25*1024*1024){alert("That video is over the 25 MB limit.");return}
- selectedImage=null;selectedVideo=f;$("attachmentName").textContent=`🎥 ${f.name} · ${(f.size/1048576).toFixed(1)} MB`;$("attachmentBar").classList.remove("hidden");$("body").focus()};
-wireImageAttach();$("removeAttachment").onclick=()=>{selectedVideo=null;clearImage()};
+ selectedImage=null;selectedDoc=null;selectedVideo=f;$("attachmentName").textContent=`🎥 ${f.name} · ${(f.size/1048576).toFixed(1)} MB`;$("attachmentBar").classList.remove("hidden");$("body").focus()};
+wireImageAttach();$("removeAttachment").onclick=()=>{selectedVideo=null;selectedDoc=null;clearImage()};
 function uploadVideo(file,body){return new Promise((resolve,reject)=>{
  const form=new FormData();form.append("file",file);form.append("body",body);
  const x=new XMLHttpRequest();x.open("POST",`${VIDEO_API}/upload`);x.setRequestHeader("X-Room-Code",code);
@@ -360,6 +400,12 @@ $("composer").onsubmit=async e=>{e.preventDefault();const body=$("body").value.t
   if(composerMode==="task"){alert("Videos post as discussion messages. Switch to Discussion, or remove the video.");return}
   const file=selectedVideo;$("sendButton").disabled=true;$("sendButton").textContent="Uploading…";
   try{const m=await uploadVideo(file,body);render(m);selectedVideo=null;$("attachmentBar").classList.add("hidden");$("body").value="";fitComposer();$("messages").scrollTop=$("messages").scrollHeight}
+  catch(err){alert(err.message)}finally{$("sendButton").disabled=false;$("sendButton").textContent="Send"}
+  return}
+ if(selectedDoc){
+  if(composerMode==="task"){alert("Files post as discussion messages. Switch to Discussion, or remove the file.");return}
+  const file=selectedDoc;$("sendButton").disabled=true;$("sendButton").textContent="Uploading…";
+  try{const m=await uploadDoc(file,body);render(m);selectedDoc=null;$("attachmentBar").classList.add("hidden");$("body").value="";fitComposer();$("messages").scrollTop=$("messages").scrollHeight}
   catch(err){alert(err.message)}finally{$("sendButton").disabled=false;$("sendButton").textContent="Send"}
   return}
  if(!body)return;
