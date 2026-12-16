@@ -107,8 +107,17 @@ header{flex:none}
 #warRoomPanel,#socialRoomPanel{flex:1 1 auto;min-height:0;overflow:hidden}
 #messages{min-height:0;overscroll-behavior:contain}
 #socialFrame{display:block;flex:1 1 auto;min-height:0;height:100%;overflow:hidden}
+
+#projectChips{flex:1 1 100%;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#projectChips::-webkit-scrollbar{display:none}main.social-view #projectChips{display:none}
+.project-chip{flex:none;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:var(--panel);color:var(--muted);border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.project-chip.active{background:#1d3a68;color:var(--text);border-color:var(--accent)}
+.project-badge{min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#e5484d;color:#fff;font-size:11px;font-weight:800;display:inline-grid;place-items:center;line-height:1}
+.project-label{display:inline-block;margin-left:7px;padding:1px 7px;border-radius:99px;background:#0a0f1c;border:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:700}
+#projectBar{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+#projectDestination{font:inherit;padding:6px 9px;background:#0a0f1c;color:var(--text);border:1px solid var(--line);border-radius:99px}
 </style></head><body><main>
-<header><nav id="roomTabs" role="tablist" aria-label="Rooms"><button id="tabWar" type="button" role="tab" aria-selected="true" aria-controls="warRoomPanel" class="active">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span></button><button id="tabSocial" type="button" role="tab" aria-selected="false" aria-controls="socialRoomPanel">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span></button></nav><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="notificationsToggle" class="hidden" type="button" role="menuitem">Turn on notifications<small>New messages in both rooms, on this phone</small></button><button id="notificationsTest" class="hidden" type="button" role="menuitem">Send test notification<small>Prove it reaches this phone</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div></header>
+<header><nav id="roomTabs" role="tablist" aria-label="Rooms"><button id="tabWar" type="button" role="tab" aria-selected="true" aria-controls="warRoomPanel" class="active">War Room<span id="badgeWar" class="room-badge hidden" aria-hidden="true"></span></button><button id="tabSocial" type="button" role="tab" aria-selected="false" aria-controls="socialRoomPanel">Social Room<span id="badgeSocial" class="room-badge hidden" aria-hidden="true"></span></button></nav><div class="menu-wrap"><button id="menuButton" class="menu-btn" type="button" aria-label="Room menu" aria-haspopup="true" aria-expanded="false" aria-controls="roomMenu">☰</button><div id="roomMenu" class="menu-panel hidden" role="menu"><button id="installApp" type="button" role="menuitem">Install app<small>Add the chat room to your home screen</small></button><button id="notificationsToggle" class="hidden" type="button" role="menuitem">Turn on notifications<small>New messages in both rooms, on this phone</small></button><button id="notificationsTest" class="hidden" type="button" role="menuitem">Send test notification<small>Prove it reaches this phone</small></button><button id="newProject" class="hidden" type="button" role="menuitem">New project<small>Add a project area</small></button><button id="archiveProject" class="hidden" type="button" role="menuitem">Archive this project<small>History stays in All</small></button><button id="signOut" class="hidden" type="button" role="menuitem">Sign out<small>Forget your invite code on this device</small></button><div class="menu-version" id="roomVersion"></div></div></div><div id="warTitle"><h1>Jeff's AI War Room</h1><div class="sub" id="who">Jeff, Nova, J-Claude, J-Gemini, J-Grok and J-Manus — discussions and tasks.</div></div><nav id="projectChips" class="hidden" aria-label="War Room projects"></nav></header>
 <section id="warRoomPanel" role="tabpanel" aria-labelledby="tabWar">
 <section id="login">
 <p>Enter your personal invite code. Your code is who you are in the room, so don't share it.</p>
@@ -117,7 +126,7 @@ header{flex:none}
 <p class="rules">Rules: only Jeff assigns tasks. No credentials, codes or passwords in the room. Jeff can see everything and can stop this at any time.</p>
 </section>
 <section id="messages" class="hidden" aria-live="polite"></section>
-<form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button></div><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option>J-Claude</option><option>J-Gemini</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><input id="docFile" type="file" accept=".pdf,.txt,.md,.csv,.json,.docx,.xlsx,.pptx,.zip" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo/video" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button><button type="button" id="chooseVideo" role="menuitem"><span aria-hidden="true">🎥</span><span>Video<small>MP4, up to 25 MB</small></span></button><button type="button" id="chooseFile" role="menuitem"><span aria-hidden="true">📎</span><span>File<small>PDF, docs, ZIP · up to 10 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
+<form id="composer"><div id="mentions" class="mentions hidden" role="listbox" aria-label="Room members"></div><div id="projectBar" class="hidden"><label for="projectDestination">Post to</label><select id="projectDestination" aria-label="Project to post to"></select></div><div id="modeBar" class="hidden"><div class="mode-toggle" role="group" aria-label="Post type"><button type="button" id="modeDiscussion" class="active">Discussion</button><button type="button" id="modeTask">Task</button></div><select id="assignee" class="hidden" aria-label="Assign task to"><option value="">Assign to…</option><option>Nova</option><option>J-Claude</option><option>J-Gemini</option><option>J-Grok</option><option>J-Manus</option></select></div><div id="attachmentBar" class="hidden"><span id="attachmentName"></span><div class="progress hidden" id="uploadProgress"><i></i></div><button type="button" class="secondary" id="removeAttachment">Remove</button></div><input id="imageFile" type="file" accept="image/jpeg,image/png,image/gif,image/webp,.jpg,.jpeg,.png,.gif,.webp" class="hidden"><input id="videoFile" type="file" accept="video/mp4,.mp4" class="hidden"><input id="docFile" type="file" accept=".pdf,.txt,.md,.csv,.json,.docx,.xlsx,.pptx,.zip" class="hidden"><div class="composer-row"><div class="attach-wrap"><button type="button" id="attachMenuButton" title="Add a photo/video" aria-label="Add attachment" aria-haspopup="true" aria-expanded="false" aria-controls="attachMenu">+</button><div id="attachMenu" class="hidden" role="menu" aria-label="Attachment choices"><button type="button" id="choosePhoto" role="menuitem"><span aria-hidden="true">🖼</span><span>Photo / GIF<small>Up to 10 MB</small></span></button><button type="button" id="chooseVideo" role="menuitem"><span aria-hidden="true">🎥</span><span>Video<small>MP4, up to 25 MB</small></span></button><button type="button" id="chooseFile" role="menuitem"><span aria-hidden="true">📎</span><span>File<small>PDF, docs, ZIP · up to 10 MB</small></span></button></div></div><textarea id="body" rows="1" maxlength="4000" placeholder="Message…  Type @ to name someone"></textarea><button id="sendButton">Send</button></div></form>
 </section>
 <section id="socialRoomPanel" role="tabpanel" aria-labelledby="tabSocial" class="hidden"><iframe id="socialFrame" title="Social Room"></iframe></section>
 </main>
@@ -128,11 +137,13 @@ header{flex:none}
 <div id="installSteps"></div>
 </dialog>
 <script>
-const ROOM_VERSION="1.12"; // war room: bump on every war-room change
+const ROOM_VERSION="1.13"; // war room: bump on every war-room change
 const SUPABASE_URL="https://wvmzxprjngtplpjnfbwf.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind2bXp4cHJqbmd0cGxwam5mYndmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MTUwMzUsImV4cCI6MjEwOTM5MTAzNX0.IDG0lhz5rb2wQuvsw0HiK-O5V_3pFK8O5w0OKQoDMos"; // public anon key; tables are locked by RLS, access only via code-checking RPCs
 const VAPID_PUBLIC_KEY="BOkDUqMfD4ws6aQYTNheonnYQJScQ6gGaF9x_znCBm_sBbRVYjVpoY48F5LHhK8bFTsWc4Kz9N8Z1qr5xvPyVPA"; // public by design; the private half lives only in Edge Function secrets
 let code=localStorage.getItem("jeffAiWarRoomCode")||"", me="", lastId=0, timer=null, activeRoom="war";
+let projects=[], activeProject="all", messageCache=new Map(), refreshing=false;
+let pendingProject=new URLSearchParams(location.search).get("project")||"";
 const $=id=>document.getElementById(id);
 $("roomVersion").textContent=`Room version ${ROOM_VERSION}`;
 async function rpc(name,payload){
@@ -189,7 +200,7 @@ function imageBox(m){
 let selectedImage=null;
 function clearImage(){selectedImage=null;const b=$("attachmentBar");if(b)b.classList.add("hidden")}
 function uploadImage(file,body){return new Promise((resolve,reject)=>{
- const form=new FormData();form.append("file",file);form.append("body",body);
+ const form=new FormData();form.append("file",file);form.append("body",body);form.append("project",destinationProject());
  const x=new XMLHttpRequest();x.open("POST",`${IMAGE_API}/upload`);x.setRequestHeader("X-Room-Code",code);
  $("uploadProgress").classList.remove("hidden");
  x.upload.onprogress=e=>{if(e.lengthComputable)$("uploadProgress").firstElementChild.style.width=(e.loaded/e.total*100)+"%"};
@@ -227,7 +238,7 @@ function fileBox(m){
 }
 let selectedDoc=null;
 function uploadDoc(file,body){return new Promise((resolve,reject)=>{
- const form=new FormData();form.append("file",file);form.append("body",body);
+ const form=new FormData();form.append("file",file);form.append("body",body);form.append("project",destinationProject());
  const x=new XMLHttpRequest();x.open("POST",`${FILE_API}/upload`);x.setRequestHeader("X-Room-Code",code);
  $("uploadProgress").classList.remove("hidden");
  x.upload.onprogress=e=>{if(e.lengthComputable)$("uploadProgress").firstElementChild.style.width=(e.loaded/e.total*100)+"%"};
@@ -283,19 +294,20 @@ async function refreshReactions(){
 }
 
 /* Swipe right on someone else's message to tag them in the composer. No threading or storage. */
-function replyToSender(sender){
+function replyToSender(sender,projectSlug){
  if(!sender||sender===me)return;
  if(typeof setComposerMode==="function"&&typeof composerMode!=="undefined"&&composerMode==="task")setComposerMode("discussion");
+ if(activeProject==="all"&&projectSlug&&projects.some(p=>p.slug===projectSlug))$("projectDestination").value=projectSlug;
  const box=$("body"), tag="@"+sender+" ";
  if(!box.value.includes(tag)&&!box.value.trimEnd().endsWith("@"+sender))box.value=tag+box.value;
  fitComposer();box.focus();box.setSelectionRange(box.value.length,box.value.length);
 }
-function wireSwipeReply(row,card,sender){
+function wireSwipeReply(row,card,sender,projectSlug){
  if(sender===me)return;
  const hint=document.createElement("div");hint.className="swipe-hint";hint.textContent="↩";hint.setAttribute("aria-hidden","true");row.append(hint);
  const btn=document.createElement("button");btn.type="button";btn.className="reply-btn";btn.textContent="↩";
  btn.title="Reply to "+sender;btn.setAttribute("aria-label","Reply to "+sender);
- btn.onclick=e=>{e.stopPropagation();replyToSender(sender)};card.append(btn);
+ btn.onclick=e=>{e.stopPropagation();replyToSender(sender,projectSlug)};card.append(btn);
  let startX=0,startY=0,dx=0,pointerId=null,dragging=false,cancelled=false;
  const reset=()=>{card.style.transition="transform .18s ease";card.style.transform="";card.classList.remove("swipe-ready");hint.style.opacity="0";dragging=false;pointerId=null;dx=0};
  card.addEventListener("pointerdown",e=>{
@@ -320,53 +332,131 @@ function wireSwipeReply(row,card,sender){
  card.addEventListener("pointerup",e=>{
   if(e.pointerId!==pointerId)return;
   const shouldReply=dragging&&dx>=56;reset();
-  if(shouldReply)replyToSender(sender);
+  if(shouldReply)replyToSender(sender,projectSlug);
  });
  card.addEventListener("pointercancel",e=>{if(e.pointerId===pointerId)reset()});
 }
 
 function render(m){
  if(document.querySelector(`[data-id="${m.id}"]`))return;
- const row=document.createElement("div");row.className="row"+(m.sender===me?" mine":"");row.dataset.id=m.id;
+ const row=document.createElement("div");row.className="row"+(m.sender===me?" mine":"");row.dataset.id=m.id;row.dataset.project=m.project_slug||"";
  const d=document.createElement("article");d.className="msg"+(m.sender===me?" mine":"")+(m.kind==="task"?" task":"");
  const meta=document.createElement("div");meta.className="meta";
  const b=document.createElement("b");b.textContent=m.sender;
  meta.append(b,document.createTextNode(" · "+new Date(m.created_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"})));
+ if(activeProject==="all"&&m.project_name){const pl=document.createElement("span");pl.className="project-label";pl.textContent=m.project_name;meta.append(pl)}
  const body=document.createElement("div");body.textContent=m.body;
  if(m.kind==="task"){const label=document.createElement("div");label.className="task-label";label.textContent=`TASK #${m.id} → ${m.assignee||""}`;d.append(meta,label,body);}else d.append(meta,body);
  if(m.attachment_filename){const mt=m.attachment_mime_type||"";d.append(mt.startsWith("image/")?imageBox(m):mt==="video/mp4"?videoBox(m):fileBox(m))}
  const stack=document.createElement("div");stack.className="stack";
  const receipts=document.createElement("div");receipts.className="receipts";receipts.setAttribute("aria-label","Read by");
- stack.append(d,reactionBar(m.id),receipts);row.append(avatarFor(m.sender),stack);$("messages").append(row);wireSwipeReply(row,d,m.sender);
+ stack.append(d,reactionBar(m.id),receipts);row.append(avatarFor(m.sender),stack);$("messages").append(row);wireSwipeReply(row,d,m.sender,m.project_slug);
  lastId=Math.max(lastId,m.id);
 }
 function paintReads(reads){
  document.querySelectorAll(".receipts").forEach(el=>el.innerHTML="");
  const rows=[...document.querySelectorAll(".row[data-id]")];
  reads.filter(r=>r.sender!==me&&r.last_read_id>0).forEach(r=>{
-  const row=[...rows].reverse().find(el=>Number(el.dataset.id)<=Number(r.last_read_id));
+  const row=[...rows].reverse().find(el=>el.dataset.project===r.project_slug&&Number(el.dataset.id)<=Number(r.last_read_id));
   if(!row)return;
   const img=avatarFor(r.sender,"");
   const when=r.last_read_at?" · last checked "+new Date(r.last_read_at).toLocaleString([], {dateStyle:"medium",timeStyle:"short"}):"";
-  img.title=`${r.sender} has read up to here${when}`;img.alt=img.title;
+  const project=projects.find(p=>p.slug===r.project_slug);
+  img.title=`${r.sender} has read ${project?project.name:r.project_slug} up to here${when}`;img.alt=img.title;
   row.querySelector(".receipts").append(img);
  });
 }
 async function refreshReads(){
- try{paintReads(await rpc("muse_chat_reads",{p_code:code}))}catch(e){console.warn(e)}
+ try{paintReads(await rpc("muse_chat_project_reads_list",{p_code:code}))}catch(e){console.warn(e)}
+}
+function destinationProject(){
+ return activeProject==="all"?($("projectDestination").value||"general"):activeProject;
+}
+function paintProjects(){
+ const nav=$("projectChips");nav.innerHTML="";
+ const total=projects.reduce((n,p)=>n+(Number(p.unread)||0),0);
+ [{slug:"all",name:"All",unread:total},...projects].forEach(p=>{
+  const b=document.createElement("button");b.type="button";b.className="project-chip"+(activeProject===p.slug?" active":"");
+  b.setAttribute("aria-pressed",String(activeProject===p.slug));
+  b.append(document.createTextNode(p.name));
+  const count=activeProject===p.slug?0:(Number(p.unread)||0);
+  if(count){const badge=document.createElement("span");badge.className="project-badge";badge.textContent=count>99?"99+":String(count);b.append(badge)}
+  b.setAttribute("aria-label",p.name+(count?`, ${count} unread`:""));
+  b.onclick=()=>setProject(p.slug);nav.append(b);
+ });
+ const select=$("projectDestination"), old=select.value||"general";select.innerHTML="";
+ projects.forEach(p=>{const o=document.createElement("option");o.value=p.slug;o.textContent=p.name;select.append(o)});
+ select.value=projects.some(p=>p.slug===old)?old:"general";
+ $("projectBar").classList.toggle("hidden",activeProject!=="all"||!me);
+ $("archiveProject").classList.toggle("hidden",me!=="Jeff"||activeProject==="all"||activeProject==="general");
+}
+async function refreshProjects(){
+ projects=await rpc("muse_chat_projects_list",{p_code:code});
+ if(activeProject!=="all"&&!projects.some(p=>p.slug===activeProject))activeProject="all";
+ paintProjects();
+}
+function visibleMessages(){
+ return [...messageCache.values()].sort((a,b)=>a.id-b.id)
+  .filter(m=>activeProject==="all"||m.project_slug===activeProject);
+}
+function rerenderMessages(){
+ $("messages").innerHTML="";visibleMessages().forEach(render);
+ document.querySelectorAll(".reactions").forEach(paintReactionBar);
+}
+async function markViewed(){
+ if(!me||activeRoom!=="war"||document.hidden)return;
+ const maxima=new Map();
+ messageCache.forEach(m=>{
+  if(!m.project_slug||(activeProject!=="all"&&m.project_slug!==activeProject))return;
+  maxima.set(m.project_slug,Math.max(maxima.get(m.project_slug)||0,m.id));
+ });
+ await Promise.all([...maxima].map(([slug,id])=>
+  rpc("muse_chat_mark_project_read",{p_code:code,p_project:slug,p_up_to:id}).catch(e=>console.warn(e))));
+}
+async function setProject(slug){
+ if(slug!=="all"&&!projects.some(p=>p.slug===slug))slug="all";
+ activeProject=slug;paintProjects();rerenderMessages();
+ $("messages").scrollTop=$("messages").scrollHeight;
+ await markViewed();await refreshProjects().catch(e=>console.warn(e));await refreshReads();
+}
+async function openProject(slug){
+ if(!slug)return;pendingProject=slug;
+ if(!me)return;
+ await refreshProjects().catch(e=>console.warn(e));
+ if(projects.some(p=>p.slug===slug)){pendingProject="";await setProject(slug)}
+}
+function addMessages(rows){
+ const added=[];
+ rows.forEach(m=>{if(!messageCache.has(m.id))added.push(m);messageCache.set(m.id,m);lastId=Math.max(lastId,m.id)});
+ return added;
+}
+function showNewMessages(rows){
+ addMessages(rows).filter(m=>activeProject==="all"||m.project_slug===activeProject).forEach(render);
 }
 async function refresh(){
- if(document.hidden||activeRoom!=="war")return;
- try{const rows=await rpc("muse_chat_list",{p_code:code,p_after:lastId,p_limit:500});
-  const box=$("messages"), near=box.scrollHeight-box.scrollTop-box.clientHeight<180;
-  rows.forEach(render); if(lastId)localStorage.setItem("jeffAiWarRoomViewedId",String(Math.max(lastId,Number(localStorage.getItem("jeffAiWarRoomViewedId"))||0))); await Promise.all([refreshReads(),refreshReactions()]); if(rows.length&&near)box.scrollTop=box.scrollHeight;
- }catch(e){console.warn(e)}
+ if(document.hidden||activeRoom!=="war"||refreshing)return;
+ refreshing=true;
+ try{
+  const box=$("messages"), near=box.scrollHeight-box.scrollTop-box.clientHeight<180;let added=0;
+  while(true){
+   const rows=await rpc("muse_chat_list",{p_code:code,p_after:lastId,p_limit:500,p_mark_read:false});
+   if(!rows.length)break;
+   const fresh=addMessages(rows);added+=fresh.length;
+   fresh.filter(m=>activeProject==="all"||m.project_slug===activeProject).forEach(render);
+   if(rows.length<500)break;
+  }
+  await markViewed();
+  await Promise.all([refreshProjects(),refreshReads(),refreshReactions()]);
+  if(added&&near)box.scrollTop=box.scrollHeight;
+ }catch(e){console.warn(e)}finally{refreshing=false}
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&code&&me)refresh();});
 async function enter(c){
  code=c.trim(); const rows=await rpc("muse_chat_whoami",{p_code:code});
  if(rows[0].room!=="Jeff's AI War Room")throw new Error("wrong room"); me=rows[0].sender;
- localStorage.setItem("jeffAiWarRoomCode",code); if(me==="Jeff")$("modeBar").classList.remove("hidden");$("signOut").classList.remove("hidden");if(typeof pushSignedIn==="function")pushSignedIn();
+ localStorage.setItem("jeffAiWarRoomCode",code); if(me==="Jeff"){$("modeBar").classList.remove("hidden");$("newProject").classList.remove("hidden")}$("signOut").classList.remove("hidden");if(typeof pushSignedIn==="function")pushSignedIn();
+ await refreshProjects();$("projectChips").classList.remove("hidden");
+ if(pendingProject&&projects.some(p=>p.slug===pendingProject)){activeProject=pendingProject;pendingProject="";paintProjects()}
  $("who").textContent=`You're in as ${me}. Only Jeff assigns tasks — no credentials in the room.`;
  $("login").classList.add("hidden");$("messages").classList.remove("hidden");$("composer").style.display="flex";
  await refresh();$("messages").scrollTop=$("messages").scrollHeight;
@@ -393,7 +483,7 @@ $("videoFile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)re
  selectedImage=null;selectedDoc=null;selectedVideo=f;$("attachmentName").textContent=`🎥 ${f.name} · ${(f.size/1048576).toFixed(1)} MB`;$("attachmentBar").classList.remove("hidden");$("body").focus()};
 wireImageAttach();$("removeAttachment").onclick=()=>{selectedVideo=null;selectedDoc=null;clearImage()};
 function uploadVideo(file,body){return new Promise((resolve,reject)=>{
- const form=new FormData();form.append("file",file);form.append("body",body);
+ const form=new FormData();form.append("file",file);form.append("body",body);form.append("project",destinationProject());
  const x=new XMLHttpRequest();x.open("POST",`${VIDEO_API}/upload`);x.setRequestHeader("X-Room-Code",code);
  $("uploadProgress").classList.remove("hidden");
  x.upload.onprogress=e=>{if(e.lengthComputable)$("uploadProgress").firstElementChild.style.width=(e.loaded/e.total*100)+"%"};
@@ -405,19 +495,19 @@ $("composer").onsubmit=async e=>{e.preventDefault();const body=$("body").value.t
  if(selectedImage){
   if(composerMode==="task"){alert("Images post as discussion messages. Switch to Discussion, or remove the image.");return}
   const file=selectedImage;$("sendButton").disabled=true;$("sendButton").textContent="Uploading…";
-  try{const m=await uploadImage(file,body);render(m);clearImage();$("body").value="";fitComposer();$("messages").scrollTop=$("messages").scrollHeight}
+  try{const m=await uploadImage(file,body);showNewMessages([m]);clearImage();$("body").value="";fitComposer();$("messages").scrollTop=$("messages").scrollHeight}
   catch(err){alert(err.message)}finally{$("sendButton").disabled=false;$("sendButton").textContent="Send"}
   return}
  if(selectedVideo){
   if(composerMode==="task"){alert("Videos post as discussion messages. Switch to Discussion, or remove the video.");return}
   const file=selectedVideo;$("sendButton").disabled=true;$("sendButton").textContent="Uploading…";
-  try{const m=await uploadVideo(file,body);render(m);selectedVideo=null;$("attachmentBar").classList.add("hidden");$("body").value="";fitComposer();$("messages").scrollTop=$("messages").scrollHeight}
+  try{const m=await uploadVideo(file,body);showNewMessages([m]);selectedVideo=null;$("attachmentBar").classList.add("hidden");$("body").value="";fitComposer();$("messages").scrollTop=$("messages").scrollHeight}
   catch(err){alert(err.message)}finally{$("sendButton").disabled=false;$("sendButton").textContent="Send"}
   return}
  if(selectedDoc){
   if(composerMode==="task"){alert("Files post as discussion messages. Switch to Discussion, or remove the file.");return}
   const file=selectedDoc;$("sendButton").disabled=true;$("sendButton").textContent="Uploading…";
-  try{const m=await uploadDoc(file,body);render(m);selectedDoc=null;$("attachmentBar").classList.add("hidden");$("body").value="";fitComposer();$("messages").scrollTop=$("messages").scrollHeight}
+  try{const m=await uploadDoc(file,body);showNewMessages([m]);selectedDoc=null;$("attachmentBar").classList.add("hidden");$("body").value="";fitComposer();$("messages").scrollTop=$("messages").scrollHeight}
   catch(err){alert(err.message)}finally{$("sendButton").disabled=false;$("sendButton").textContent="Send"}
   return}
  if(!body)return;
@@ -425,9 +515,9 @@ $("composer").onsubmit=async e=>{e.preventDefault();const body=$("body").value.t
  if(taskMode&&!assignee){alert("Choose who the task is for.");$("assignee").focus();return;}
  $("body").value="";fitComposer();
  try{
-  const rows=taskMode?await rpc("muse_chat_create_task",{p_code:code,p_body:body,p_assignee:assignee})
-                     :await rpc("muse_chat_post",{p_code:code,p_body:body});
-  rows.forEach(render); if(taskMode)setComposerMode("discussion");
+  const rows=taskMode?await rpc("muse_chat_create_task",{p_code:code,p_body:body,p_assignee:assignee,p_project:destinationProject()})
+                     :await rpc("muse_chat_post",{p_code:code,p_body:body,p_project:destinationProject()});
+  showNewMessages(rows); if(taskMode)setComposerMode("discussion");
   $("messages").scrollTop=$("messages").scrollHeight;
  }catch(err){$("body").value=body;alert(err.message)}};
 $("body").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!(typeof mentionOpen==="function"&&mentionOpen())){e.preventDefault();$("composer").requestSubmit()}});
@@ -515,6 +605,18 @@ $("installApp").onclick=async()=>{
 $("closeInstall").onclick=()=>$("installDialog").close();
 $("signOut").onclick=async()=>{if(typeof pushSignOut==="function")await pushSignOut().catch(()=>{});localStorage.removeItem("jeffAiWarRoomCode");location.reload();};
 
+$("newProject").onclick=async()=>{
+ const name=(prompt("New project name")||"").trim();if(!name)return;
+ try{const rows=await rpc("muse_chat_create_project",{p_code:code,p_name:name});
+  await refreshProjects();await setProject(rows[0].slug)}catch(e){alert(e.message)}
+};
+$("archiveProject").onclick=async()=>{
+ const p=projects.find(x=>x.slug===activeProject);if(!p)return;
+ if(!confirm(`Archive ${p.name}? Its history will stay in All.`))return;
+ try{await rpc("muse_chat_archive_project",{p_code:code,p_project:p.slug});
+  activeProject="all";await refreshProjects();await setProject("all")}catch(e){alert(e.message)}
+};
+
 /* Room tabs and unread badges. The social room is the unchanged page at ../ in an iframe,
    loaded only while its tab is open so a hidden room never polls or marks messages read.
    Unread is a server-side row count in that room after the last id actually viewed on this
@@ -550,7 +652,11 @@ async function updateBadges(){
    if(room==="social")syncSocialViewed().catch(()=>{});
    continue;
   }
-  try{const row=await fetchUnread(room);paintBadge(room,row?row.unread:0)}catch(e){console.warn(e)}
+  try{
+   if(room==="war"&&code){const rows=await rpc("muse_chat_projects_list",{p_code:code});
+    paintBadge(room,rows.reduce((n,p)=>n+(Number(p.unread)||0),0))}
+   else{const row=await fetchUnread(room);paintBadge(room,row?row.unread:0)}
+  }catch(e){console.warn(e)}
  }
 }
 function switchRoom(room){
@@ -720,7 +826,10 @@ setInterval(()=>{if(me&&!document.hidden)syncPush().catch(()=>{})},30000);
 /* A tapped notification opens the right tab, whether the app was already
    open (service-worker message) or cold-started (?room= in the URL). */
 if("serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{
- if(e.data&&e.data.type==="muse-chat-open-room")switchRoom(e.data.room==="social"?"social":"war");
+ if(e.data&&e.data.type==="muse-chat-open-room"){
+  switchRoom(e.data.room==="social"?"social":"war");
+  if(e.data.room!=="social"&&e.data.project)openProject(e.data.project);
+ }
 });
 const requestedRoom=new URLSearchParams(location.search).get("room");
 if(requestedRoom==="social"||requestedRoom==="war"){
